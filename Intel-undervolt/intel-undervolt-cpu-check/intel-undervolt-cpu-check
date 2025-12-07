@@ -1,0 +1,28 @@
+
+
+#!/bin/bash
+
+# File to store the expected CPU model
+CPU_INFO_FILE="/etc/intel-undervolt-cpu-model"
+
+# Get the current CPU model
+CURRENT_CPU_MODEL=$(grep "model name" /proc/cpuinfo | head -n 1 | cut -d ':' -f2 | xargs)
+
+# If the file does not exist, create it with the current CPU model
+if [[ ! -f "$CPU_INFO_FILE" ]]; then
+    echo "Saving current CPU model: $CURRENT_CPU_MODEL"
+    echo "$CURRENT_CPU_MODEL" > "$CPU_INFO_FILE"
+    exit 0
+fi
+
+# Read the stored CPU model
+SAVED_CPU_MODEL=$(cat "$CPU_INFO_FILE")
+
+# Compare CPU models
+if [[ "$CURRENT_CPU_MODEL" != "$SAVED_CPU_MODEL" ]]; then
+    echo "CPU model has changed! Disabling undervolting..."
+    intel-undervolt revert
+else
+    echo "CPU model is the same. Applying undervolt..."
+    intel-undervolt apply
+fi
