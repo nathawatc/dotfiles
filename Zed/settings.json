@@ -14,68 +14,68 @@
   "agent": {
     "inline_assistant_model": {
       "provider": "copilot_chat",
-      "model": "claude-opus-4.5"
+      "model": "claude-opus-4.5",
     },
     "default_profile": "write",
     "default_model": {
       "provider": "copilot_chat",
-      "model": "claude-opus-4.5"
+      "model": "claude-opus-4.5",
     },
     "model_parameters": [],
-    "enable_feedback": false
+    "enable_feedback": false,
   },
   "audio": {
     "experimental.legacy_audio_compatible": false,
-    "experimental.rodio_audio": true
+    "experimental.rodio_audio": true,
   },
   "calls": {
-    "mute_on_join": true
+    "mute_on_join": true,
   },
   "preview_tabs": {
-    "enable_preview_from_code_navigation": true,
-    "enable_preview_from_file_finder": true
+    "enable_keep_preview_on_code_navigation": true,
+    "enable_preview_from_file_finder": true,
   },
   "tabs": {
     "show_diagnostics": "all",
     "file_icons": true,
-    "git_status": true
+    "git_status": true,
   },
   "title_bar": {
     "show_sign_in": false,
-    "show_branch_icon": true
+    "show_branch_icon": true,
   },
   "use_smartcase_search": true,
   "diagnostics": {
     "inline": {
-      "enabled": true
-    }
+      "enabled": true,
+    },
   },
   "prettier": {
-    "allowed": true
+    "allowed": true,
   },
   "features": {
-    "edit_prediction_provider": "copilot"
+    "edit_prediction_provider": "copilot",
   },
   "inlay_hints": {
-    "enabled": true
+    "enabled": true,
   },
   "toolbar": {
-    "code_actions": true
+    "code_actions": true,
   },
   "minimap": {
-    "show": "auto"
+    "show": "auto",
   },
   "show_signature_help_after_edits": true,
   "auto_signature_help": true,
   "telemetry": {
     "diagnostics": false,
-    "metrics": false
+    "metrics": false,
   },
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
     "light": "Ayu Light",
-    "dark": "Ayu Dark"
-  }
+    "dark": "Ayu Dark",
+  },
 }
