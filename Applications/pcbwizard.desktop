@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=PCB Wizard 3.50
+Comment=Run PCB Wizard under Wine
+Exec=env WINEPREFIX="/home/nchalapinyo/.wine" wine start /unix "/home/nchalapinyo/.wine/drive_c/Program Files/PCB Wizard 3.50 Pro Unlimited/PCBWiz.exe" "%f"
+Type=Application
+StartupNotify=true
+Terminal=false
+Icon=/home/nchalapinyo/.wine/drive_c/Program Files/PCB Wizard 3.50 Pro Unlimited/Books/PCB Wizard Help/Wizard.png
+Categories=Development;Electronics;
+MimeType=application/x-pcb;
