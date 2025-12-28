@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=nmtui
+GenericName=NetworkManager TUI
+Comment=Terminal-based UI for network connection manager and user applications
+Exec=nmtui
+Icon=/usr/share/icons/breeze-dark/apps/48/network-manager.svg
+Terminal=true
+Categories=Network;Settings;Utility;
+Keywords=bluetooth;tui;terminal;ncurses;
