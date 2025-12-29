@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WireMix
+GenericName=Audio Mixer
+Comment=Terminal-based UI audio mixer for PipeWire
+Exec=wiremix
+Icon=multimedia-volume-control
+Terminal=true
+Categories=AudioVideo;Audio;Mixer;ConsoleOnly;
+Keywords=sound;volume;pipewire;wireplumber;tui;
