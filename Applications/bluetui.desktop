@@ -1,11 +1,11 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=bluetui
-GenericName=Bluetooth Manager TUI
+Name=BlueTUI
+GenericName=Bluetooth Manager
 Comment=Terminal-based UI for managing Bluetooth devices
 Exec=bluetui
 Icon=/usr/share/icons/breeze/preferences/32/preferences-system-bluetooth.svg
 Terminal=true
-Categories=Network;Settings;Utility;
-Keywords=bluetooth;tui;terminal;ncurses;
+Categories=System;Settings;ConsoleOnly;Network;
+Keywords=bluetooth;tui;console;pairing;devices;wireless;
