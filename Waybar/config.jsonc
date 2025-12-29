@@ -1,29 +1,22 @@
 // -*- mode: jsonc -*-
-//
-// Reorganized Waybar config for readability and maintainability.
-// All original keys, commented lines, and module settings were preserved.
-// Sections grouped and keys ordered consistently (format -> icons -> tooltip -> handlers).
-//
 {
   // "layer": "top", // Waybar at top layer
   // "position": "bottom", // Waybar position (top|bottom|left|right)
   "height": 25, // Waybar height (to be removed for auto height) Default = 30
   // "width": 1280, // Waybar width
   "spacing": 2, // Gaps between modules (4px) Default = 4
-
   // Choose the order of the modules
-  // Layout: left -> center -> right
   "modules-left": [
     "hyprland/workspaces",
     "hyprland/submap", // Default "sway/mod"
-    // "sway/scratchpad", // Replace with "show-special in hyprland/workspaces"
+    //        "sway/scratchpad", // Replace with "show-special in hyprland/workspaces"
     "custom/media",
   ],
   "modules-center": ["hyprland/window"],
   "modules-right": [
     "mpd",
-    "pulseaudio",
     "idle_inhibitor",
+    "pulseaudio",
     "network",
     "power-profiles-daemon",
     "custom/tlp-sync",
@@ -39,9 +32,7 @@
     "tray",
     "custom/power",
   ],
-
   // Modules configuration
-  // Kept original sway/workspaces reference block commented-out for reference
   // "sway/workspaces": {
   //     "disable-scroll": true,
   //     "all-outputs": true,
@@ -58,8 +49,6 @@
   //         "default": ""
   //     }
   // },
-
-  // HYPRLAND: Workspaces
   "hyprland/workspaces": {
     "format": "{icon}",
     "show-special": true,
@@ -69,25 +58,6 @@
       "magic": "",
     },
   },
-
-  // Sway compatibility modules (mode, scratchpad)
-  "sway/mode": {
-    "format": "<span style=\"italic\">{}</span>",
-  },
-  "sway/scratchpad": {
-    "format": "{icon} {count}",
-    "show-empty": false,
-    "format-icons": ["", ""],
-    "tooltip": true,
-    "tooltip-format": "{app}: {title}",
-  },
-
-  // HYPRLAND: Window
-  "hyprland/window": {
-    "separate-outputs": true,
-  },
-
-  // INPUT: keyboard & layout
   "keyboard-state": {
     "numlock": true,
     "capslock": true,
@@ -101,8 +71,19 @@
     "format": "{short}",
     "on-click": "hyprctl switchxkblayout all next",
   },
-
-  // MEDIA: MPD (Music Player Daemon)
+  "sway/mode": {
+    "format": "<span style=\"italic\">{}</span>",
+  },
+  "sway/scratchpad": {
+    "format": "{icon} {count}",
+    "show-empty": false,
+    "format-icons": ["", ""],
+    "tooltip": true,
+    "tooltip-format": "{app}: {title}",
+  },
+  "hyprland/window": {
+    "separate-outputs": true,
+  },
   "mpd": {
     "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
     "format-disconnected": "Disconnected ",
@@ -129,29 +110,6 @@
     "tooltip-format": "MPD (connected)",
     "tooltip-format-disconnected": "MPD (disconnected)",
   },
-
-  // PULSE AUDIO
-  "pulseaudio": {
-    // "scroll-step": 1, // %, can be a float
-    "format": "{volume}% {icon} {format_source}",
-    "format-bluetooth": "{volume}% {icon} {format_source}",
-    "format-bluetooth-muted": " {icon} {format_source}",
-    "format-muted": " {format_source}",
-    "format-source": "{volume}% ",
-    "format-source-muted": "",
-    "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", "", ""],
-    },
-    "on-click": "pwvucontrol",
-  },
-
-  // Idle inhibitor (screen lock state)
   "idle_inhibitor": {
     "format": "{icon}",
     "format-icons": {
@@ -159,37 +117,19 @@
       "deactivated": "",
     },
   },
-
-  // NETWORK
-  "network": {
-    // "interface": "wlp2*", // (Optional) To force the use of this interface
-    "format-wifi": "{essid} ({signalStrength}%) ",
-    "format-ethernet": "{ipaddr}/{cidr} ",
-    "tooltip-format": "{ifname} via {gwaddr} ",
-    "format-linked": "{ifname} (No IP) ",
-    "format-disconnected": "Disconnected ⚠",
-    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+  "tray": {
+    // "icon-size": 21,
+    "spacing": 10,
+    // "icons": {
+    //   "blueman": "bluetooth",
+    //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+    // }
   },
-
-  // POWER & TLP
-  "power-profiles-daemon": {
-    "format": "{icon}",
-    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-    "tooltip": true,
-    "format-icons": {
-      "default": "",
-      "performance": "",
-      "balanced": "",
-      "power-saver": "",
-    },
+  "clock": {
+    // "timezone": "America/New_York",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "{:%Y-%m-%d}",
   },
-  "custom/tlp-sync": {
-    "format": "",
-    "tooltip-format": "Sync TLP with Fn+Q State",
-    "on-click": "exec ~/.config/waybar/tlp-sync.sh",
-  },
-
-  // SYSTEM MONITORS (CPU, Memory, Temp, Backlight)
   "cpu": {
     "format": "{usage}% ",
     "tooltip": false,
@@ -210,8 +150,6 @@
     "format": "{percent}% {icon}",
     "format-icons": ["", "", "", "", "", "", "", "", ""],
   },
-
-  // BATTERY (and optional BAT2)
   "battery": {
     "states": {
       // "good": 95,
@@ -230,23 +168,50 @@
   "battery#bat2": {
     "bat": "BAT2",
   },
-
-  // TRAY & CLOCK
-  "clock": {
-    // "timezone": "America/New_York",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format-alt": "{:%Y-%m-%d}",
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": "",
+    },
   },
-  "tray": {
-    // "icon-size": 21,
-    "spacing": 10,
-    // "icons": {
-    //   "blueman": "bluetooth",
-    //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-    // }
+  "custom/tlp-sync": {
+    "format": "",
+    "tooltip-format": "Sync TLP with Fn+Q State",
+    "on-click": "exec ~/.config/waybar/tlp-sync.sh",
   },
-
-  // CUSTOM MODULES
+  "network": {
+    // "interface": "wlp2*", // (Optional) To force the use of this interface
+    "format-wifi": "{essid} ({signalStrength}%) ",
+    "format-ethernet": "{ipaddr}/{cidr} ",
+    "tooltip-format": "{ifname} via {gwaddr} ",
+    "format-linked": "{ifname} (No IP) ",
+    "format-disconnected": "Disconnected ⚠",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+  },
+  "pulseaudio": {
+    // "scroll-step": 1, // %, can be a float
+    "format": "{volume}% {icon} {format_source}",
+    "format-bluetooth": "{volume}% {icon} {format_source}",
+    "format-bluetooth-muted": " {icon} {format_source}",
+    "format-muted": " {format_source}",
+    "format-source": "{volume}% ",
+    "format-source-muted": "",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", "", ""],
+    },
+    "on-click": "alacritty -e wiremix",
+  },
   "custom/media": {
     "format": "{icon} {text}",
     "return-type": "json",
