@@ -2,10 +2,14 @@
 Version=1.0
 Type=Application
 Name=BlueTUI
+Name[th]=BlueTUI
 GenericName=Bluetooth Manager
+GenericName[th]=จัดการบลูทูธ
 Comment=Terminal-based UI for managing Bluetooth devices
+Comment[th]=โปรแกรมจัดการอุปกรณ์บลูทูธแบบ Terminal
 Exec=bluetui
 Icon=/usr/share/icons/breeze/preferences/32/preferences-system-bluetooth.svg
 Terminal=true
-Categories=System;Settings;ConsoleOnly;Network;
-Keywords=bluetooth;tui;console;pairing;devices;wireless;
+Categories=System;Settings;ConsoleOnly;HardwareSettings;
+Keywords=bluetooth;tui;console;pairing;devices;wireless;terminal;bt;connection;
+Keywords[th]=บลูทูธ;tui;คอนโซล;จับคู่;อุปกรณ์;ไร้สาย;เทอร์มินัล;เชื่อมต่อ;

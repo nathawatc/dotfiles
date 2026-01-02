@@ -2,10 +2,14 @@
 Version=1.0
 Type=Application
 Name=Impala
+Name[th]=Impala
 GenericName=Network Manager
-Comment=Terminal-based UI for network connection manager and user applications
+GenericName[th]=จัดการเครือข่าย
+Comment=Terminal-based UI for network connection manager
+Comment[th]=โปรแกรมจัดการการเชื่อมต่อเครือข่ายแบบ Terminal
 Exec=impala
 Icon=/usr/share/icons/breeze-dark/apps/48/network-manager.svg
 Terminal=true
-Categories=Network;Settings;Utility;
-Keywords=wlan;tui;console;pairing;devices;wireless;
+Categories=Network;Settings;System;ConsoleOnly;
+Keywords=network;wifi;wlan;tui;console;terminal;connection;internet;ethernet;wireless;
+Keywords[th]=เครือข่าย;ไวไฟ;wlan;tui;คอนโซล;เทอร์มินัล;การเชื่อมต่อ;อินเทอร์เน็ต;อีเทอร์เน็ต;ไร้สาย;
