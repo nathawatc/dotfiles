@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Impala
+GenericName=Network Manager
+Comment=Terminal-based UI for network connection manager and user applications
+Exec=impala
+Icon=/usr/share/icons/breeze-dark/apps/48/network-manager.svg
+Terminal=true
+Categories=Network;Settings;Utility;
+Keywords=wlan;tui;console;pairing;devices;wireless;
