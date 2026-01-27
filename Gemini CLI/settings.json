@@ -1,0 +1,27 @@
+{
+  "general": {
+    "previewFeatures": true,
+    "preferredEditor": "zed --wait",
+    "enablePromptCompletion": true
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "model": {
+    "name": "gemini-3-pro-preview"
+  },
+  "security": {
+    "auth": {
+      "selectedType": "oauth-personal"
+    }
+  },
+  "experimental": {
+    "enableAgents": true,
+    "jitContext": true,
+    "skills": true,
+    "plan": true
+  },
+  "telemetry": {
+    "enabled": false
+  }
+}
