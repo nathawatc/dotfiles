@@ -2,7 +2,18 @@
   "general": {
     "previewFeatures": true,
     "preferredEditor": "zed --wait",
-    "enablePromptCompletion": true
+    "enablePromptCompletion": true,
+    "sessionRetention": {
+      "enabled": true
+    }
+  },
+  "ui": {
+    "hideBanner": true,
+    "showMemoryUsage": true,
+    "showCitations": true
+  },
+  "ide": {
+    "enabled": true
   },
   "privacy": {
     "usageStatisticsEnabled": false
