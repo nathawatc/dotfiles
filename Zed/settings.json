@@ -7,19 +7,23 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "window_decorations": "server",
+  "edit_predictions": {
+    "provider": "copilot",
+  },
+  "show_edit_predictions": true,
+  "context_servers": {},
   "ui_font_family": ".SystemUIFont",
   "auto_update": false,
-  "buffer_font_family": "Noto Sans Mono",
   "agent": {
+    "show_turn_stats": true,
     "inline_assistant_model": {
       "provider": "copilot_chat",
-      "model": "claude-opus-4.5",
+      "model": "claude-sonnet-4.5",
     },
     "default_profile": "write",
     "default_model": {
       "provider": "copilot_chat",
-      "model": "claude-opus-4.5",
+      "model": "claude-sonnet-4.5",
     },
     "model_parameters": [],
     "enable_feedback": false,
@@ -53,9 +57,6 @@
   "prettier": {
     "allowed": true,
   },
-  "features": {
-    "edit_prediction_provider": "copilot",
-  },
   "inlay_hints": {
     "enabled": true,
   },
@@ -71,8 +72,6 @@
     "diagnostics": false,
     "metrics": false,
   },
-  "ui_font_size": 16,
-  "buffer_font_size": 15,
   "theme": {
     "mode": "system",
     "light": "Ayu Light",
