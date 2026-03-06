@@ -1,0 +1,22 @@
+{
+  "version": "2026.301.2014",
+  "rulesets": [
+    "+ubol-tests",
+    "+adguard-spyware-url",
+    "+annoyances-overlays",
+    "-easylist",
+    "-easyprivacy",
+    "-pgl",
+    "-ublock-badware",
+    "-urlhaus-full",
+    "-tha-0"
+  ],
+  "filteringModes": {
+    "none": [],
+    "basic": [],
+    "optimal": [],
+    "complete": [
+      "all-urls"
+    ]
+  }
+}
