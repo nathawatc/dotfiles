@@ -3,7 +3,7 @@
     "sessionRetention": {
       "warningAcknowledged": true,
       "enabled": true,
-      "maxAge": "24h"
+      "maxAge": "0"
     },
     "enableAutoUpdate": false,
     "preferredEditor": "zed"
@@ -15,7 +15,10 @@
     "environmentVariableRedaction": {
       "enabled": true
     },
-    "enableConseca": true
+    "enableConseca": true,
+    "folderTrust": {
+      "enabled": false
+    }
   },
   "ui": {
     "showMemoryUsage": true,
@@ -32,7 +35,8 @@
   "tools": {
     "shell": {
       "showColor": true
-    }
+    },
+    "disableLLMCorrection": false
   },
   "experimental": {
     "modelSteering": true,
