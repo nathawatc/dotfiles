@@ -1,7 +1,6 @@
 // -*- mode: jsonc -*-
-// Waybar config — CachyOS / Hyprland / Wayland / Pipewire (Wireplumber)
 {
-    // ─── Bar layout ─────────────────────────────────────────────────────────────────────────
+    // ─── Bar Layout ─────────────────────────────────────────────────────────────────────────
     "height": 25,
     "spacing": 2,
 
@@ -15,6 +14,8 @@
         "hyprland/window"
     ],
 
+    // cpu → memory → disk → temperature form a merged pill (see style.css)
+    // keyboard-state → hyprland/language form a merged pill (see style.css)
     "modules-right": [
         "mpd",
         "idle_inhibitor",
@@ -35,7 +36,7 @@
         "custom/power"
     ],
 
-    // ─── Left modules ─────────────────────────────────────────────────────────────────────────
+    // ─── Left Modules ─────────────────────────────────────────────────────────────────────────
 
     "hyprland/workspaces": {
         "format": "{icon}",
@@ -56,18 +57,18 @@
             "default": "🎜"
         },
         "escape": true,
-        // Only show when a player is active; hides the module when nothing is playing
+        // Hidden when nothing is playing/paused
         "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
         "exec": "$HOME/.config/waybar/mediaplayer"
     },
 
-    // ─── Center modules ───────────────────────────────────────────────────────────────────────
+    // ─── Center Modules ───────────────────────────────────────────────────────────────────────
 
     "hyprland/window": {
         "separate-outputs": true
     },
 
-    // ─── Right modules ────────────────────────────────────────────────────────────────────────
+    // ─── Right Modules ────────────────────────────────────────────────────────────────────────
 
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
@@ -150,8 +151,8 @@
 
     "power-profiles-daemon": {
         "format": "{icon}",
-        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "tooltip": true,
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "format-icons": {
             "default": "",
             "performance": "",
@@ -160,7 +161,6 @@
         }
     },
 
-    // cpu, memory, disk, temperature are merged into one pill in style.css
     "cpu": {
         "format": "{usage}% ",
         "tooltip": true
@@ -188,7 +188,6 @@
         "format-icons": ["", "", "", "", "", "", "", "", ""]
     },
 
-    // keyboard-state and hyprland/language are merged into one pill in style.css
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -210,7 +209,6 @@
             "critical": 15
         },
         "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
         "format-charging": "{capacity}% ",
         "format-plugged": "{capacity}% ",
         "format-alt": "{time} {icon}",

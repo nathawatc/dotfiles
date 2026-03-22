@@ -1,8 +1,8 @@
 @import "mocha.css";
 
+/* `otf-font-awesome` required for icons */
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
-    font-family: FontAwesome, Noto Sans, sans-serif;
+    font-family: FontAwesome, "Noto Sans", sans-serif;
     font-size: 12px;
     min-height: 0;
 }
@@ -12,7 +12,7 @@ window#waybar {
     border-bottom: 3px solid rgba(100, 114, 125, 0.5);
     color: @text;
     transition-property: background-color;
-    transition-duration: .5s;
+    transition-duration: 0.5s;
 }
 
 button {
@@ -20,7 +20,8 @@ button {
     border-radius: 100px;
 }
 
-/* --- Workspaces --- */
+/* ── Workspaces ──────────────────────────────────────────────────────────── */
+
 #workspaces {
     margin: 0 1px;
 }
@@ -29,7 +30,7 @@ button {
     padding: 0 3px;
     background-color: @surface0;
     color: @lavender;
-    margin: 2px 1px 5px 1px;
+    margin: 2px 1px 5px;
     border-radius: 50%;
 }
 
@@ -48,7 +49,8 @@ button {
     color: @red;
 }
 
-/* --- Shared Modules (Pill Shapes) --- */
+/* ── Shared Modules — Pill Shape ─────────────────────────────────────────── */
+
 #custom-music,
 #tray,
 #backlight,
@@ -67,18 +69,19 @@ button {
 #privacy-item {
     background-color: @surface0;
     padding: 0 10px;
-    margin: 2px 1px 5px 1px;
+    margin: 2px 1px 5px;
     border-radius: 100px;
 }
 
-/* --- Merged Pill: CPU · Memory · Disk · Temperature --- */
-/* Must be ordered "cpu", "memory", "disk", "temperature" in config modules-right */
+/* ── Merged Pill: CPU · Memory · Disk · Temperature ─────────────────────── */
+/* Requires config modules-right order: cpu → memory → disk → temperature   */
+
 #cpu,
 #memory,
 #disk,
 #temperature {
     background-color: @surface0;
-    margin: 2px 0 5px 0;
+    margin: 2px 0 5px;
     padding: 0 6px;
 }
 
@@ -88,10 +91,7 @@ button {
     padding-left: 11px;
 }
 
-#memory {
-    border-radius: 0;
-}
-
+#memory,
 #disk {
     border-radius: 0;
 }
@@ -102,12 +102,13 @@ button {
     padding-right: 12px;
 }
 
-/* --- Merged Pill: Keyboard State · Language --- */
-/* Must be ordered "keyboard-state", "hyprland/language" in config modules-right */
+/* ── Merged Pill: Keyboard State · Language ──────────────────────────────── */
+/* Requires config modules-right order: keyboard-state → hyprland/language   */
+
 #keyboard-state,
 #language {
     background-color: @surface0;
-    margin: 2px 0 5px 0;
+    margin: 2px 0 5px;
     padding: 0 6px;
 }
 
@@ -125,17 +126,16 @@ button {
     min-width: 14px;
 }
 
+/* ── Window ──────────────────────────────────────────────────────────────── */
+
 #window {
     margin: 0 1px;
     color: @text;
 }
 
-/* --- Module Foreground Colors --- */
+/* ── Module Colors ───────────────────────────────────────────────────────── */
 
-#battery {
-    color: @green;
-}
-
+#battery,
 #battery.charging {
     color: @green;
 }
@@ -153,136 +153,61 @@ button {
     animation-direction: alternate;
 }
 
-#backlight {
-    color: @yellow;
-}
+#backlight { color: @yellow; }
+#clock     { color: @blue; }
 
-#clock {
-    color: @blue;
-}
-
-#custom-lock {
-    color: @lavender;
-}
+#custom-lock  { color: @lavender; }
+#custom-music { color: @mauve; }
 
 #custom-power {
     color: @red;
     padding-right: 2px;
 }
 
-#custom-music {
-    color: @mauve;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
+#tray > .passive        { -gtk-icon-effect: dim; }
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
     color: @red;
 }
 
-#cpu {
-    color: @green;
-}
+#cpu         { color: @green; }
+#memory      { color: @mauve; }
+#disk        { color: @maroon; }
+#temperature { color: @peach; }
 
-#memory {
-    color: @mauve;
-}
+#temperature.critical { color: @red; }
 
-#disk {
-    color: @maroon;
-}
+#network             { color: @blue; }
+#network.disconnected { color: @red; }
 
-#temperature {
-    color: @peach;
-}
-
-#temperature.critical {
-    color: @red;
-}
-
-#network {
-    color: @blue;
-}
-
-#network.disconnected {
-    color: @red;
-}
-
-#bluetooth {
-    color: @sky;
-}
-
-#bluetooth.connected {
-    color: @sapphire;
-}
+#bluetooth          { color: @sky; }
+#bluetooth.connected { color: @sapphire; }
 
 #bluetooth.disabled,
 #bluetooth.off {
     color: @overlay0;
 }
 
-#wireplumber {
-    color: @rosewater;
-}
+#wireplumber       { color: @rosewater; }
+#wireplumber.muted  { color: @red; }
 
-#wireplumber.muted {
-    color: @red;
-}
+#custom-media              { color: @teal; }
+#custom-media.custom-spotify { color: @green; }
+#custom-media.custom-vlc   { color: @peach; }
 
-#custom-media {
-    color: @teal;
-}
+#idle_inhibitor           { color: @overlay1; }
+#idle_inhibitor.activated  { color: @green; }
 
-#custom-media.custom-spotify {
-    color: @green;
-}
+#mpd            { color: @teal; }
+#mpd.disconnected { color: @red; }
+#mpd.stopped    { color: @overlay0; }
+#mpd.paused     { color: @text; }
 
-#custom-media.custom-vlc {
-    color: @peach;
-}
+#keyboard-state             { color: @green; }
+#keyboard-state > label      { padding: 0 4px; }
+#keyboard-state > label.locked { color: @yellow; }
 
-#idle_inhibitor {
-    color: @overlay1;
-}
-
-#idle_inhibitor.activated {
-    color: @green;
-}
-
-#mpd {
-    color: @teal;
-}
-
-#mpd.disconnected {
-    color: @red;
-}
-
-#mpd.stopped {
-    color: @overlay0;
-}
-
-#mpd.paused {
-    color: @text;
-}
-
-#keyboard-state {
-    color: @green;
-}
-
-#keyboard-state > label {
-    padding: 0 4px;
-}
-
-#keyboard-state > label.locked {
-    color: @yellow;
-}
-
-#scratchpad {
-    color: @text;
-}
+#scratchpad { color: @text; }
 
 #scratchpad.empty {
     background-color: transparent;
@@ -291,36 +216,21 @@ button {
     min-width: 0;
 }
 
-#privacy-item.screenshare {
-    color: @peach;
-}
+/* ── Privacy ─────────────────────────────────────────────────────────────── */
 
-#privacy-item.audio-in {
-    color: @green;
-}
+#privacy-item.screenshare { color: @peach; }
+#privacy-item.audio-in    { color: @green; }
+#privacy-item.audio-out   { color: @blue; }
 
-#privacy-item.audio-out {
-    color: @blue;
-}
+/* ── Power Profiles ──────────────────────────────────────────────────────── */
 
-#power-profiles-daemon {
-    padding-right: 8px;
-}
+#power-profiles-daemon             { padding-right: 8px; }
+#power-profiles-daemon.performance  { color: @red; }
+#power-profiles-daemon.balanced     { color: @blue; }
+#power-profiles-daemon.power-saver  { color: @green; }
 
-#power-profiles-daemon.performance {
-    color: @red;
-}
-
-#power-profiles-daemon.balanced {
-    color: @blue;
-}
-
-#power-profiles-daemon.power-saver {
-    color: @green;
-}
+/* ── Animations ──────────────────────────────────────────────────────────── */
 
 @keyframes blink {
-    to {
-        color: @text;
-    }
+    to { color: @text; }
 }
