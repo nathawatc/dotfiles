@@ -1,0 +1,21 @@
+font-size = 14
+width = 500
+height = 300
+corner-radius = 10
+border-width = 1
+outline-width = 0
+border-color = #6c7086
+result-spacing = 10
+selection-background = #313244
+selection-background-padding = 4, -1
+selection-background-corner-radius = 6
+
+# Behaviour
+hide-cursor = true
+auto-accept-single = true
+
+# Catppuccin Mocha
+text-color = #cdd6f4
+prompt-color = #f38ba8
+selection-color = #f9e2af
+background-color = #1e1e2e99
