@@ -1,0 +1,27 @@
+border-radius=10
+max-history=0
+default-timeout=3000
+
+# Font — explicit Pango description so Pango uses sans-serif for all runs.
+# "Noto Sans" is named directly so Fontconfig RULE 2 fires and substitutes
+# Noto Sans Thai for Thai-script runs, instead of falling back to the
+# default "monospace" which has no Thai glyphs and triggers SarabunNew.
+font=Noto Sans 10
+
+layer=overlay
+icon-border-radius=10
+group-by=app-name
+padding=10
+
+# Colors
+background-color=#1e1e2e99
+text-color=#cdd6f4
+border-color=#cba6f7
+progress-color=over #313244
+
+[urgency=low]
+border-color=#6c7086
+default-timeout=2000
+
+[urgency=high]
+border-color=#fab387
