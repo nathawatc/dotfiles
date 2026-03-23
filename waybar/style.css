@@ -20,7 +20,7 @@ button {
     border-radius: 100px;
 }
 
-/* ── Workspaces ──────────────────────────────────────────────────────────── */
+/* ── Workspaces ── */
 
 #workspaces {
     margin: 0 1px;
@@ -49,7 +49,7 @@ button {
     color: @red;
 }
 
-/* ── Shared Modules — Pill Shape ─────────────────────────────────────────── */
+/* ── Shared Modules — Pill Shape ── */
 
 #custom-music,
 #tray,
@@ -73,7 +73,7 @@ button {
     border-radius: 100px;
 }
 
-/* ── Merged Pill: CPU · Memory · Disk · Temperature ─────────────────────── */
+/* ── Merged Pill: CPU · Memory · Disk · Temperature ── */
 /* Requires config modules-right order: cpu → memory → disk → temperature   */
 
 #cpu,
@@ -102,7 +102,7 @@ button {
     padding-right: 12px;
 }
 
-/* ── Merged Pill: Keyboard State · Language ──────────────────────────────── */
+/* ── Merged Pill: Keyboard State · Language ── */
 /* Requires config modules-right order: keyboard-state → hyprland/language   */
 
 #keyboard-state,
@@ -126,14 +126,14 @@ button {
     min-width: 14px;
 }
 
-/* ── Window ──────────────────────────────────────────────────────────────── */
+/* ── Window ── */
 
 #window {
     margin: 0 1px;
     color: @text;
 }
 
-/* ── Module Colors ───────────────────────────────────────────────────────── */
+/* ── Module Colors ── */
 
 #battery,
 #battery.charging {
@@ -153,61 +153,119 @@ button {
     animation-direction: alternate;
 }
 
-#backlight { color: @yellow; }
-#clock     { color: @blue; }
+#backlight {
+    color: @yellow;
+}
+#clock {
+    color: @blue;
+}
 
-#custom-lock  { color: @lavender; }
-#custom-music { color: @mauve; }
+#custom-lock {
+    color: @lavender;
+}
+#custom-music {
+    color: @mauve;
+}
 
 #custom-power {
     color: @red;
     padding-right: 2px;
 }
 
-#tray > .passive        { -gtk-icon-effect: dim; }
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
     color: @red;
 }
 
-#cpu         { color: @green; }
-#memory      { color: @mauve; }
-#disk        { color: @maroon; }
-#temperature { color: @peach; }
+#cpu {
+    color: @green;
+}
+#memory {
+    color: @mauve;
+}
+#disk {
+    color: @maroon;
+}
+#temperature {
+    color: @peach;
+}
 
-#temperature.critical { color: @red; }
+#temperature.critical {
+    color: @red;
+}
 
-#network             { color: @blue; }
-#network.disconnected { color: @red; }
+#network {
+    color: @blue;
+}
+#network.disconnected {
+    color: @red;
+}
 
-#bluetooth          { color: @sky; }
-#bluetooth.connected { color: @sapphire; }
+#bluetooth {
+    color: @sky;
+}
+#bluetooth.connected {
+    color: @sapphire;
+}
 
 #bluetooth.disabled,
 #bluetooth.off {
     color: @overlay0;
 }
 
-#wireplumber       { color: @rosewater; }
-#wireplumber.muted  { color: @red; }
+#wireplumber {
+    color: @rosewater;
+}
+#wireplumber.muted {
+    color: @red;
+}
 
-#custom-media              { color: @teal; }
-#custom-media.custom-spotify { color: @green; }
-#custom-media.custom-vlc   { color: @peach; }
+#custom-media {
+    color: @teal;
+}
+#custom-media.custom-spotify {
+    color: @green;
+}
+#custom-media.custom-vlc {
+    color: @peach;
+}
 
-#idle_inhibitor           { color: @overlay1; }
-#idle_inhibitor.activated  { color: @green; }
+#idle_inhibitor {
+    color: @overlay1;
+}
+#idle_inhibitor.activated {
+    color: @green;
+}
 
-#mpd            { color: @teal; }
-#mpd.disconnected { color: @red; }
-#mpd.stopped    { color: @overlay0; }
-#mpd.paused     { color: @text; }
+#mpd {
+    color: @teal;
+}
+#mpd.disconnected {
+    color: @red;
+}
+#mpd.stopped {
+    color: @overlay0;
+}
+#mpd.paused {
+    color: @text;
+}
 
-#keyboard-state             { color: @green; }
-#keyboard-state > label      { padding: 0 4px; }
-#keyboard-state > label.locked { color: @yellow; }
+#keyboard-state {
+    color: @green;
+}
+#keyboard-state > label {
+    padding: 0 4px;
+}
+#keyboard-state > label.locked {
+    color: @yellow;
+}
 
-#scratchpad { color: @text; }
+#scratchpad {
+    color: @text;
+}
 
 #scratchpad.empty {
     background-color: transparent;
@@ -216,21 +274,37 @@ button {
     min-width: 0;
 }
 
-/* ── Privacy ─────────────────────────────────────────────────────────────── */
+/* ── Privacy ── */
 
-#privacy-item.screenshare { color: @peach; }
-#privacy-item.audio-in    { color: @green; }
-#privacy-item.audio-out   { color: @blue; }
+#privacy-item.screenshare {
+    color: @peach;
+}
+#privacy-item.audio-in {
+    color: @green;
+}
+#privacy-item.audio-out {
+    color: @blue;
+}
 
-/* ── Power Profiles ──────────────────────────────────────────────────────── */
+/* ── Power Profiles ── */
 
-#power-profiles-daemon             { padding-right: 8px; }
-#power-profiles-daemon.performance  { color: @red; }
-#power-profiles-daemon.balanced     { color: @blue; }
-#power-profiles-daemon.power-saver  { color: @green; }
+#power-profiles-daemon {
+    padding-right: 8px;
+}
+#power-profiles-daemon.performance {
+    color: @red;
+}
+#power-profiles-daemon.balanced {
+    color: @blue;
+}
+#power-profiles-daemon.power-saver {
+    color: @green;
+}
 
-/* ── Animations ──────────────────────────────────────────────────────────── */
+/* ── Animations ── */
 
 @keyframes blink {
-    to { color: @text; }
+    to {
+        color: @text;
+    }
 }
