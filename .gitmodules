@@ -4,3 +4,6 @@
 [submodule "fontconfig"]
 	path = fontconfig
 	url = ssh://git@codeberg.org/nathawat/fontconfig-thai-noto.git
+[submodule "pipewire"]
+	path = pipewire
+	url = ssh://git@codeberg.org/nathawat/pipewire-dolby-filter-chain.git
