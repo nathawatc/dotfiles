@@ -7,3 +7,6 @@
 [submodule "pipewire"]
 	path = pipewire
 	url = ssh://git@codeberg.org/nathawat/pipewire-dolby-filter-chain.git
+[submodule "hwdb.d"]
+	path = hwdb.d
+	url = ssh://git@codeberg.org/nathawat/thinkbook-g7-media-key-fix.git
