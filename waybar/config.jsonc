@@ -53,7 +53,7 @@
     "escape": true,
     // Hidden when nothing is playing/paused
     "exec-if": "playerctl status 2>/dev/null | grep -qE 'Playing|Paused'",
-    "exec": "$HOME/.config/waybar/mediaplayer",
+    "exec": "$HOME/.config/waybar/scripts/mediaplayer",
   },
 
   // ─── Center Modules
