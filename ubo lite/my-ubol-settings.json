@@ -1,10 +1,11 @@
 {
-  "version": "2026.301.2014",
+  "version": "2026.329.1951",
   "rulesets": [
-    "+ubol-tests",
     "+adguard-spyware-url",
+    "+annoyances-cookies",
     "+annoyances-overlays",
-    "-easylist",
+    "+annoyances-others",
+    "+ubol-tests",
     "-easyprivacy",
     "-pgl",
     "-ublock-badware",
@@ -15,8 +16,6 @@
     "none": [],
     "basic": [],
     "optimal": [],
-    "complete": [
-      "all-urls"
-    ]
+    "complete": ["all-urls"]
   }
 }
