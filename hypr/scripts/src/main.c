@@ -56,7 +56,7 @@ int main(void) {
 
     FILE *fp = fopen(status_file, "r");
     if (fp == NULL) {
-        set_touchpad_state(status_file, true);
+        set_touchpad_state(status_file, false);
     } else {
         char buffer[16] = {0};
         bool is_true = false;
