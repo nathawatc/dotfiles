@@ -115,7 +115,7 @@
       "car": "",
       "default": ["", "", ""],
     },
-    "on-click": "alacritty -e wiremix",
+    "on-click": "$TERMINAL -e wiremix",
   },
 
   "network": {
@@ -126,7 +126,7 @@
     "tooltip-format": "{ifname}: {ipaddr}/{cidr} via {gwaddr} ",
     "tooltip-format-wifi": "{ifname}: {ipaddr}/{cidr}\nSSID: {essid}\nSignal: {signalStrength}% ({signaldBm} dBm) ",
     "tooltip-format-disconnected": "Disconnected",
-    "on-click": "alacritty -e impala",
+    "on-click": "$TERMINAL -e impala",
   },
 
   "bluetooth": {
@@ -140,7 +140,7 @@
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n{num_connections} connected\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
     "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-    "on-click": "alacritty -e bluetui",
+    "on-click": "$TERMINAL -e bluetui",
   },
 
   "power-profiles-daemon": {
