@@ -227,7 +227,7 @@
       "shutdown": "systemctl poweroff",
       "reboot": "systemctl reboot",
       "suspend": "systemctl suspend",
-      "lock": "pidof waylock || waylock -init-color 0x1e1e2e -input-color 0xcba6f7 -fail-color 0xf38ba8",
+      "lock": "pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8",
     },
   },
 }
