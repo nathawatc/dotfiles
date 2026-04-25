@@ -1,0 +1,52 @@
+log_level = "off"
+enable_esc_key = true
+
+[modules]
+left = [ "AppLauncher", "Workspaces" ]
+center = [ "MediaPlayer", "WindowTitle" ]
+right = [ "KeyboardLayout", "SystemInfo", [ "Tempo", "Privacy", "Settings", "Tray" ] ]
+
+[[CustomModule]]
+name = "AppLauncher"
+icon = "󱗼"
+command = "fuzzel"
+
+[keyboard_layout.labels]
+"English (US)" = "US"
+"Thai" = "TH"
+
+[media_player]
+max_title_length = 50
+
+[settings]
+lock_cmd = "pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"
+audio_sinks_more_cmd = "foot -e wiremix"
+audio_sources_more_cmd = "foot -e wiremix"
+wifi_more_cmd = "foot -e impala"
+bluetooth_more_cmd = "foot -e bluetui"
+remove_airplane_btn = true
+audio_indicator_format = "IconAndPercentage"
+microphone_indicator_format = "IconAndPercentage"
+brightness_indicator_format = "IconAndPercentage"
+
+[system_info]
+interval = 10
+
+[tempo]
+clock_format = "%R"
+
+[window_title]
+truncate_title_after_length = 75
+
+[workspaces]
+group_by_monitor = true
+
+[appearance]
+scale_factor = 0.9
+workspace_colors = [ "#cba6f7", "#b4befe", "#fab387" ]
+
+[appearance.menu]
+opacity = 0.8
+
+[appearance.primary_color]
+base = "#cba6f7"
