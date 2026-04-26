@@ -1,6 +1,3 @@
-[submodule "KDE/Lenovo"]
-	path = KDE/Lenovo
-	url = ssh://git@codeberg.org/nathawat/kde-platform-profile.git
 [submodule "fontconfig"]
 	path = linux/home/.config/fontconfig
 	url = ssh://git@codeberg.org/nathawat/fontconfig-thai-noto.git
