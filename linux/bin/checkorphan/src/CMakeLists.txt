@@ -1,27 +1,27 @@
 cmake_minimum_required(VERSION 3.16)
-project(check-orphans VERSION 1.0.0 LANGUAGES CXX)
+project(checkorphan VERSION 1.0.0 LANGUAGES CXX)
 
-# ── Standard ────────────────────────────────────────────────────────────────
+# Standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# ── Default to Release if not specified ─────────────────────────────────────
+# Default to Release if not specified
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 
-# ── Sources ──────────────────────────────────────────────────────────────────
-add_executable(check-orphans check-orphans.cpp)
+# Sources
+add_executable(checkorphan main.cpp)
 
-# ── Threads (pthreads) ───────────────────────────────────────────────────────
+# Threads (pthreads)
 find_package(Threads REQUIRED)
-target_link_libraries(check-orphans PRIVATE Threads::Threads)
+target_link_libraries(checkorphan PRIVATE Threads::Threads)
 
-# ── Compiler-specific flags ──────────────────────────────────────────────────
-target_compile_options(check-orphans PRIVATE
+# Compiler-specific flags
+target_compile_options(checkorphan PRIVATE
   # --- Shared (all build types) ---
   -pipe                        # use pipes between compiler stages, not temp files
   -march=native                # emit instructions for the host CPU (AVX2, BMI2, etc.)
@@ -47,19 +47,19 @@ target_compile_options(check-orphans PRIVATE
   >
 )
 
-# ── LTO (Release only) ───────────────────────────────────────────────────────
+# LTO (Release only)
 include(CheckIPOSupported)
 check_ipo_supported(RESULT ipo_supported OUTPUT ipo_output)
 if(ipo_supported)
-  set_property(TARGET check-orphans PROPERTY
+  set_property(TARGET checkorphan PROPERTY
     INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
   message(STATUS "LTO: enabled")
 else()
   message(WARNING "LTO not supported: ${ipo_output}")
 endif()
 
-# ── Linker flags (Release only) ──────────────────────────────────────────────
-target_link_options(check-orphans PRIVATE
+# Linker flags (Release only)
+target_link_options(checkorphan PRIVATE
   $<$<CONFIG:Release>:
     -Wl,--gc-sections          # strip dead sections (pairs with -ffunction/data-sections)
     -Wl,-O1                    # linker symbol table optimizations
@@ -70,17 +70,17 @@ target_link_options(check-orphans PRIVATE
   >
 )
 
-# ── Strip on install (Release only) ──────────────────────────────────────────
-install(TARGETS check-orphans
+# Strip on install (Release only)
+install(TARGETS checkorphan
   RUNTIME DESTINATION bin
 )
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
-  add_custom_command(TARGET check-orphans POST_BUILD
-    COMMAND ${CMAKE_STRIP} $<TARGET_FILE:check-orphans>
+  add_custom_command(TARGET checkorphan POST_BUILD
+    COMMAND ${CMAKE_STRIP} $<TARGET_FILE:checkorphan>
     COMMENT "Stripping binary..."
   )
 endif()
 
-# ── Summary ───────────────────────────────────────────────────────────────────
+# Summary
 message(STATUS "Compiler     : ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
 message(STATUS "Install path : ${CMAKE_INSTALL_PREFIX}/bin")
