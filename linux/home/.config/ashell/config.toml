@@ -20,13 +20,12 @@ max_title_length = 50
 
 [settings]
 lock_cmd = "pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"
-audio_sinks_more_cmd = "foot -e wiremix"
-audio_sources_more_cmd = "foot -e wiremix"
-wifi_more_cmd = "foot -e impala"
-bluetooth_more_cmd = "foot -e bluetui"
+audio_sinks_more_cmd = "foot wiremix"
+audio_sources_more_cmd = "foot wiremix"
+wifi_more_cmd = "foot impala"
+bluetooth_more_cmd = "foot bluetui"
 remove_airplane_btn = true
 audio_indicator_format = "IconAndPercentage"
-microphone_indicator_format = "IconAndPercentage"
 brightness_indicator_format = "IconAndPercentage"
 
 [system_info]
