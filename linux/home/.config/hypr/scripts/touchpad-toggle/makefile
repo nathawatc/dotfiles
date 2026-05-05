@@ -8,7 +8,7 @@ CFLAGS = -Wall -Wextra -O3 -flto -march=native -mtune=native -pipe -DNDEBUG $(PK
 LDFLAGS = -flto -Wl,-O1 -Wl,--as-needed -Wl,--strip-all $(PKG_LDFLAGS)
 
 TARGET = touchpad-toggle
-SRC = main.c
+SRC = src/main.c
 
 .PHONY: all clean install
 
