@@ -4,27 +4,22 @@ const BL_DIR = "/sys/class/backlight/amdgpu_bl1/";
 const CUR_FILE = BL_DIR ++ "brightness";
 const MAX_VAL: u32 = 64764;
 
-pub fn panic(msg: []const u8, error_return_trace: ?*std.builtin.StackTrace, ret_addr: ?usize) noreturn {
-    _ = msg;
-    _ = error_return_trace;
-    _ = ret_addr;
-    std.posix.exit(1);
-}
-
-pub fn main() void {
-    if (std.os.argv.len < 2) return;
-
-    const arg = std.os.argv[1];
-    if (arg[0] == 0) return;
+pub fn main(init: std.process.Init.Minimal) void {
+    var args = init.args.iterate();
+    _ = args.next(); // skip program name
+    const arg = args.next() orelse return;
+    if (arg.len == 0) return;
     const is_up = arg[0] == 'u';
     const is_down = arg[0] == 'd';
     if (!is_up and !is_down) return;
 
-    const fd = std.posix.openZ(CUR_FILE, .{ .ACCMODE = .RDWR }, 0) catch return;
-    defer std.posix.close(fd);
+    const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .RDWR }, 0);
+    if (fd < 0) return;
+    defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
 
     var cur_buf: [16]u8 = undefined;
-    const cur_len = std.posix.pread(fd, &cur_buf, 0) catch return;
+    const cur_len = std.os.linux.pread(@as(i32, @intCast(fd)), &cur_buf, cur_buf.len, 0);
+    if (cur_len <= 0) return;
 
     var cur_val: u32 = 0;
     for (cur_buf[0..cur_len]) |c| {
@@ -55,5 +50,5 @@ pub fn main() void {
         temp /= 10;
     }
 
-    _ = std.posix.pwrite(fd, out_buf[i..16], 0) catch return;
+    _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), out_buf[i..16].ptr, out_buf.len - i, 0);
 }

@@ -17,7 +17,7 @@ pub fn build(b: *std.Build) void {
     });
 
     exe.root_module.strip = true;
-    exe.want_lto = true;
+    exe.lto = .full;
 
     b.installArtifact(exe);
 }
