@@ -1,13 +1,13 @@
 # Check Orphan
 
-Finds and optionally removes orphan packages on Arch Linux.
+Finds and optionally removes orphan packages on Arch Linux using libalpm.
 
 ## What it does
 
-1. Queries all packages installed as dependencies (`pacman -Qdq`)
-2. Checks each one with `pacman -Qi <pkg>` for its "Required By" field
-3. Collects packages where Required By = `None`
-4. Prompts to remove them with `sudo pacman -Rns`
+1. Loads the local package database via libalpm
+2. Iterates all packages, filters for `ALPM_PKG_REASON_DEPEND`
+3. Calls `alpm_pkg_compute_requiredby()` — packages with empty list are orphans
+4. Prompts to remove orphans with `sudo pacman -Rns`
 
 ## Building
 
@@ -26,13 +26,11 @@ cmake --install build --prefix ~/.local
 
 - CMake 3.16+
 - C++17 compiler
-- pacman (Arch Linux)
-- pthread
+- libalpm
 
 ## Technical details
 
-- Multi-threaded via `std::thread`, thread count capped at hardware concurrency
-- Per-thread orphan lists merged after join to avoid contention
+- Zero subprocess calls in the detection path — pure libalpm
+- Single linear pass through package cache
 - Results sorted before display for deterministic output
-- Progress bar updates atomically
-- LTO enabled when supported; binary stripped on install
+- LTO + binary strip on install

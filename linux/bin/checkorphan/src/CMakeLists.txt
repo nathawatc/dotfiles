@@ -16,9 +16,9 @@ message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 # Sources
 add_executable(checkorphan main.cpp)
 
-# Threads (pthreads)
-find_package(Threads REQUIRED)
-target_link_libraries(checkorphan PRIVATE Threads::Threads)
+# libalpm
+find_library(ALPM alpm REQUIRED)
+target_link_libraries(checkorphan PRIVATE ${ALPM})
 
 # Compiler-specific flags
 target_compile_options(checkorphan PRIVATE
