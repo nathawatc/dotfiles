@@ -24,18 +24,6 @@ hl.gesture({
 })
 hl.gesture({
     fingers = 3,
-    direction = "up",
-    action = "special",
-    args = "togglespecialworkspace, ",
-})
-hl.gesture({
-    fingers = 3,
-    direction = "down",
-    action = "special",
-    args = "togglespecialworkspace, ",
-})
-hl.gesture({
-    fingers = 3,
     direction = "pinchout",
     action = "move",
 })

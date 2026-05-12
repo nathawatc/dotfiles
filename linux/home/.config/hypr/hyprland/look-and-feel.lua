@@ -135,6 +135,6 @@ hl.config({
     render = {
         direct_scanout = 1,
         new_render_scheduling = true,
-        non_shader_cm = 1,
+        non_shader_cm = 0,
     }
 })
