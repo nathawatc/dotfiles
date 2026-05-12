@@ -1,0 +1,7 @@
+hl.on("hyprland.start", function()
+    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+    hl.exec_cmd("systemctl --user start pipewire-dolby.service")
+    hl.exec_cmd("sleep 3 && /usr/bin/hyprmt -i eDP-1 -e HDMI-A-1 brightstay")
+    hl.exec_cmd("ashell")
+    hl.exec_cmd("hypridle")
+end)

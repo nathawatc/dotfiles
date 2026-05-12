@@ -1,0 +1,76 @@
+local terminal = "foot"
+local fileManager = "thunar"
+local menu = "fuzzel"
+
+local home = os.getenv("HOME")
+local screenshot_path = home .. "/รูปภาพ/ภาพหน้าจอ/screenshot_$(date +'%Y-%m-%d_%H-%M-%S').jpg"
+
+local mainMod = "SUPER"
+
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+
+hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+
+hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ direction = "l" }))
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "r" }))
+hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "u" }))
+hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "d" }))
+
+hl.bind(mainMod .. " + CTRL + left", hl.dsp.window.swap({ direction = "l" }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.swap({ direction = "r" }))
+hl.bind(mainMod .. " + CTRL + up", hl.dsp.window.swap({ direction = "u" }))
+hl.bind(mainMod .. " + CTRL + down", hl.dsp.window.swap({ direction = "d" }))
+
+-- Move active window to a workspace with mainMod + SHIFT + [0-9]
+for i = 1, 10 do
+    local key = i % 10 -- 10 maps to key 0
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i}))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+
+-- Special workspace
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special(""))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:" }))
+
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("flock -n /tmp/micmute-$UID.lock -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && sleep 0.2; rm -f /tmp/micmute-$UID.lock'"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux u"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux d"), { locked = true, repeating = true })
+
+-- Touchpad toggle
+hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/touchpad-toggle"))
+
+-- firefox
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
+
+-- Copilot key
+hl.bind("code:201", hl.dsp.exec_cmd("firefox --private-window search.brave.com"), { ignore_mods = true })
+
+-- Screen lock
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"))
+
+-- Screenshots
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("grim -t jpeg -q 95 -g \"$(hyprctl clients | awk '/at:/ {x=int($2); y=int($3)} /size:/ {w=int($2); h=int($3); printf \"%d,%d %dx%d\\n\", x, y, w, h}' | slurp)\" \"" .. screenshot_path .. "\" && notify-send -u low -a \"Screenshot Saved\" \"Window captured\""))
+hl.bind("PRINT", hl.dsp.exec_cmd("grim -t jpeg -q 95 -g \"$(slurp -or)\" \"" .. screenshot_path .. "\" && notify-send -u low -a \"Screenshot Saved\" \"Screen captured\""))
+hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("grim -t jpeg -q 95 -g \"$(slurp)\" \"" .. screenshot_path .. "\" && notify-send -u low -a \"Screenshot Saved\" \"Window captured\""))
+
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprmt -i eDP-1 -e HDMI-A-1 overlay"))
