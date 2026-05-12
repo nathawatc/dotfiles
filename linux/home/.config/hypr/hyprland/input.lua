@@ -13,7 +13,7 @@ hl.config({
 
 hl.device({
     name = "elan06fa:00-04f3:327e-touchpad",
-    accel_profile = "adaptive",
+    sensitivity = 0.25,
     scroll_factor = 0.5,
 })
 
