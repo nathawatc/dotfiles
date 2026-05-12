@@ -22,33 +22,28 @@ hl.gesture({
     direction = "horizontal",
     action = "workspace",
 })
-
 hl.gesture({
     fingers = 3,
     direction = "up",
     action = "special",
     args = "togglespecialworkspace, ",
 })
-
 hl.gesture({
     fingers = 3,
     direction = "down",
     action = "special",
     args = "togglespecialworkspace, ",
 })
-
 hl.gesture({
     fingers = 3,
     direction = "pinchout",
     action = "move",
 })
-
 hl.gesture({
     fingers = 4,
     direction = "horizontal",
     action = "workspace",
 })
-
 hl.gesture({
     fingers = 4,
     direction = "pinchout",

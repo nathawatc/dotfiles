@@ -94,6 +94,12 @@ hl.window_rule({
 
     no_focus = true,
 })
+hl.window_rule({
+    match = {
+        content = "game",
+    },
+    immediate = true,
+})
 
 hl.workspace_rule({
     workspace = "w[tv1]",
