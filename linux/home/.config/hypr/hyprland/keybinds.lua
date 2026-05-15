@@ -31,6 +31,10 @@ hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.swap({ direction = "r" }))
 hl.bind(mainMod .. " + CTRL + up", hl.dsp.window.swap({ direction = "u" }))
 hl.bind(mainMod .. " + CTRL + down", hl.dsp.window.swap({ direction = "d" }))
 
+hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + N", hl.dsp.group.next())
+hl.bind(mainMod .. " + P", hl.dsp.group.prev())
+
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
