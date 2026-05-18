@@ -2,6 +2,7 @@ const std = @import("std");
 
 const BL_DIR = "/sys/class/backlight/amdgpu_bl1/";
 const CUR_FILE = BL_DIR ++ "brightness";
+const STATE_FILE = "/run/user/1000/zlux-brightness";
 const MAX_VAL: u32 = 64764;
 
 pub fn main(init: std.process.Init.Minimal) void {
@@ -11,7 +12,27 @@ pub fn main(init: std.process.Init.Minimal) void {
     if (arg.len == 0) return;
     const is_up = arg[0] == 'u';
     const is_down = arg[0] == 'd';
-    if (!is_up and !is_down) return;
+    const is_save = arg[0] == 's';
+    const is_restore = arg[0] == 'r';
+    if (!is_up and !is_down and !is_save and !is_restore) return;
+
+    if (is_restore) {
+        const state_fd = std.os.linux.open(STATE_FILE, .{ .ACCMODE = .RDONLY }, 0);
+        if (state_fd < 0) return;
+        defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
+
+        var state_buf: [16]u8 = undefined;
+        const state_len = std.os.linux.pread(@as(i32, @intCast(state_fd)), &state_buf, state_buf.len, 0);
+        if (state_len <= 0) return;
+
+        const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .WRONLY }, 0);
+        if (fd < 0) return;
+        defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
+
+        _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), state_buf[0..state_len].ptr, @as(usize, @intCast(state_len)), 0);
+        _ = std.os.linux.unlink(STATE_FILE);
+        return;
+    }
 
     const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .RDWR }, 0);
     if (fd < 0) return;
@@ -20,6 +41,20 @@ pub fn main(init: std.process.Init.Minimal) void {
     var cur_buf: [16]u8 = undefined;
     const cur_len = std.os.linux.pread(@as(i32, @intCast(fd)), &cur_buf, cur_buf.len, 0);
     if (cur_len <= 0) return;
+
+    if (is_save) {
+        const state_fd = std.os.linux.open(STATE_FILE, .{
+            .ACCMODE = .WRONLY,
+            .CREAT = true,
+            .TRUNC = true,
+        }, 0o600);
+        if (state_fd < 0) return;
+        defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
+
+        _ = std.os.linux.pwrite(@as(i32, @intCast(state_fd)), cur_buf[0..cur_len].ptr, @as(usize, @intCast(cur_len)), 0);
+        _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), "0\n", 2, 0);
+        return;
+    }
 
     var cur_val: u32 = 0;
     for (cur_buf[0..cur_len]) |c| {
@@ -31,7 +66,7 @@ pub fn main(init: std.process.Init.Minimal) void {
 
     if (is_up) {
         if (cur_step < 20) cur_step += 1;
-    } else {
+    } else if (is_down) {
         if (cur_step > 0) cur_step -= 1;
     }
 
@@ -44,10 +79,15 @@ pub fn main(init: std.process.Init.Minimal) void {
     out_buf[i] = '\n';
 
     var temp = new_val;
-    while (temp > 0) {
+    if (temp == 0) {
         i -= 1;
-        out_buf[i] = @as(u8, @intCast(temp % 10)) + '0';
-        temp /= 10;
+        out_buf[i] = '0';
+    } else {
+        while (temp > 0) {
+            i -= 1;
+            out_buf[i] = @as(u8, @intCast(temp % 10)) + '0';
+            temp /= 10;
+        }
     }
 
     _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), out_buf[i..16].ptr, out_buf.len - i, 0);
