@@ -2,7 +2,7 @@ log_level = "off"
 enable_esc_key = true
 
 [modules]
-left = [ "AppLauncher", "Workspaces" ]
+left = [ "MonitorMode", "AppLauncher", "Workspaces" ]
 center = [ "MediaPlayer", "WindowTitle" ]
 right = [ "KeyboardLayout", "SystemInfo", [ "Tempo", "Privacy", "Settings", "Tray" ] ]
 
@@ -10,6 +10,11 @@ right = [ "KeyboardLayout", "SystemInfo", [ "Tempo", "Privacy", "Settings", "Tra
 name = "AppLauncher"
 icon = "󱗼"
 command = "fuzzel"
+
+[[CustomModule]]
+name = "MonitorMode"
+icon = " 󱋆  "
+command = "hyprmt -i eDP-1 -e HDMI-A-1 overlay"
 
 [keyboard_layout.labels]
 "English (US)" = "US"
@@ -19,6 +24,7 @@ command = "fuzzel"
 max_title_length = 50
 
 [settings]
+shutdown_cmd = "systemctl poweroff"
 lock_cmd = "pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"
 audio_sinks_more_cmd = "foot wiremix"
 audio_sources_more_cmd = "foot wiremix"
@@ -41,7 +47,7 @@ truncate_title_after_length = 75
 group_by_monitor = true
 
 [appearance]
-scale_factor = 0.9
+scale_factor = 0.92
 workspace_colors = [ "#cba6f7", "#b4befe", "#fab387" ]
 
 [appearance.menu]
