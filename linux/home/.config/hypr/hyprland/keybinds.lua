@@ -60,7 +60,25 @@ hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/z
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux d"), { locked = true, repeating = true })
 
 -- Touchpad toggle
-hl.bind("XF86TouchpadToggle", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/touchpad-toggle"))
+local touchpad = {
+    name = "elan06fa:00-04f3:327e-touchpad",
+    enabled = true,
+}
+
+hl.device(touchpad)
+
+hl.bind("XF86TouchpadToggle", function()
+    touchpad.enabled = not touchpad.enabled
+    hl.device(touchpad)
+
+    hl.notification.create({
+        text = "Touchpad " .. (touchpad.enabled and "enabled" or "disabled"),
+        timeout = 1000,
+        icon = touchpad.enabled and "ok" or "warning",
+    })
+end, {
+    description = "Toggle Touchpad",
+})
 
 -- firefox
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
