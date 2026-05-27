@@ -1,10 +1,11 @@
 [Desktop Entry]
-Type=Application
 Name=Bottom
+Version=1.5
 GenericName=System Monitor
-Comment=Resource monitor that shows usage and stats for processor, memory, disks, network and processes
-Icon=utilities-system-monitor
+Comment=A customizable cross-platform graphical process/system monitor for the terminal.
 Exec=btm
 Terminal=true
-Categories=System;Monitor;ConsoleOnly;
-Keywords=system;process;task
+Type=Application
+Categories=System;ConsoleOnly;Monitor;
+StartupNotify=false
+Icon=SysMonTask
