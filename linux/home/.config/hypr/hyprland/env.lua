@@ -17,3 +17,7 @@ hl.env("HYPRCURSOR_SIZE", "18")
 
 hl.env("TERMINAL", "foot")
 hl.env("EDITOR", "micro")
+
+hl.env("ENABLE_LAYER_MESA_ANTI_LAG", "1")
+
+hl.env("HSA_OVERRIDE_GFX_VERSION", "10.3.0")

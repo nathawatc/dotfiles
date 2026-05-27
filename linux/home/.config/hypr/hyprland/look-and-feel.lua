@@ -130,6 +130,7 @@ hl.config({
         hide_special_on_workspace_change = true,
     },
     xwayland = {
+        enabled = false,
         force_zero_scaling = true,
     },
     render = {
