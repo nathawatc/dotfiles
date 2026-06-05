@@ -16,20 +16,18 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
-hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
+local directions = {
+    { key = "left", focus = "left", dispatch = "l" },
+    { key = "right", focus = "right", dispatch = "r" },
+    { key = "up", focus = "up", dispatch = "u" },
+    { key = "down", focus = "down", dispatch = "d" },
+}
 
-hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ direction = "l" }))
-hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.move({ direction = "d" }))
-
-hl.bind(mainMod .. " + CTRL + left", hl.dsp.window.swap({ direction = "l" }))
-hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.swap({ direction = "r" }))
-hl.bind(mainMod .. " + CTRL + up", hl.dsp.window.swap({ direction = "u" }))
-hl.bind(mainMod .. " + CTRL + down", hl.dsp.window.swap({ direction = "d" }))
+for _, direction in ipairs(directions) do
+    hl.bind(mainMod .. " + " .. direction.key, hl.dsp.focus({ direction = direction.focus }))
+    hl.bind(mainMod .. " + SHIFT + " .. direction.key, hl.dsp.window.move({ direction = direction.dispatch }))
+    hl.bind(mainMod .. " + CTRL + " .. direction.key, hl.dsp.window.swap({ direction = direction.dispatch }))
+end
 
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + N", hl.dsp.group.next())
@@ -92,35 +90,35 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof waylock || waylock -init-color
 
 -- Screenshots
 local function screenshot_cmd(geometry_cmd, message)
-	local geometry_arg = ""
+    local geometry_arg = ""
 
-	if geometry_cmd ~= nil and geometry_cmd ~= "" then
-		geometry_arg = "-g \"$(" .. geometry_cmd .. ")\" "
-	end
+    if geometry_cmd ~= nil and geometry_cmd ~= "" then
+        geometry_arg = "-g \"$(" .. geometry_cmd .. ")\" "
+    end
 
-	return
-		"mkdir -p \"$(dirname \"" .. screenshot_path .. "\")\" && " ..
-		"grim -t jpeg -q 95 " .. geometry_arg .. "\"" .. screenshot_path .. "\" && " ..
-		"notify-send -u low -a \"Screenshot Saved\" \"" .. message .. "\""
+    return
+        "mkdir -p \"$(dirname \"" .. screenshot_path .. "\")\" && " ..
+        "grim -t jpeg -q 95 " .. geometry_arg .. "\"" .. screenshot_path .. "\" && " ..
+        "notify-send -u low -a \"Screenshot Saved\" \"" .. message .. "\""
 end
 
 local active_window_geometry =
-	"hyprctl activewindow | awk '" ..
-	"/^[[:space:]]*at:/ { split($2, a, \",\"); x=a[1]; y=a[2] } " ..
-	"/^[[:space:]]*size:/ { split($2, s, \",\"); w=s[1]; h=s[2] } " ..
-	"END { if (w > 0 && h > 0) printf \"%d,%d %dx%d\\n\", x, y, w, h; else exit 1 }" ..
-	"'"
+    "hyprctl activewindow | awk '" ..
+    "/^[[:space:]]*at:/ { split($2, a, \",\"); x=a[1]; y=a[2] } " ..
+    "/^[[:space:]]*size:/ { split($2, s, \",\"); w=s[1]; h=s[2] } " ..
+    "END { if (w > 0 && h > 0) printf \"%d,%d %dx%d\\n\", x, y, w, h; else exit 1 }" ..
+    "'"
 
 hl.bind("PRINT", hl.dsp.exec_cmd(
-	screenshot_cmd(nil, "Screen captured")
+    screenshot_cmd(nil, "Screen captured")
 ))
 
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd(
-	screenshot_cmd(active_window_geometry, "Window captured")
+    screenshot_cmd(active_window_geometry, "Window captured")
 ))
 
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(
-	screenshot_cmd("slurp", "Region captured")
+    screenshot_cmd("slurp", "Region captured")
 ))
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprmt -i eDP-1 -e HDMI-A-1 overlay"))
