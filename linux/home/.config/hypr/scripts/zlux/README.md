@@ -38,7 +38,14 @@ Add user to `video` group.
 
 ## Hyprland Bind
 
+```lua
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux u"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux d"), { locked = true, repeating = true })
+```
+
+## Hypridle Bind
+
 ```conf
-bindel = , XF86MonBrightnessUp,   exec, ~/.config/hypr/scripts/zlux up
-bindel = , XF86MonBrightnessDown, exec, ~/.config/hypr/scripts/zlux down
+on-timeout = ~/.config/hypr/scripts/zlux s
+on-resume  = ~/.config/hypr/scripts/zlux r
 ```
