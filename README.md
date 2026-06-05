@@ -15,17 +15,13 @@ The repository is divided into platform-specific and cross-platform configuratio
 ### checkorphan
 
 Located in `linux/bin/checkorphan`. A multi-threaded C++ utility for Arch Linux
-that manually verifies package dependencies using `pacman -Qi`. It identifies
-"orphaned" packages that are not required by any other installed package.
+that manually verifies package dependencies using `pacman -Qi`. It identifies.
+[See more](linux/bin/checkorphan/README.md)
 
-**To build:**
+### zlux
 
-```bash
-cd linux/bin/checkorphan/src
-mkdir build && cd build
-cmake ..
-make
-```
+Located in `linux/home/.config/hypr/scripts/zlux`. Zig tool for AMD GPU
+backlight control. [See more](linux/home/.config/hypr/scripts/zlux/README.md).
 
 ### Submodules
 
