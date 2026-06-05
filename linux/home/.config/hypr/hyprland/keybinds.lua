@@ -91,8 +91,36 @@ hl.bind(mainMod .. " + SHIFT + F23", hl.dsp.exec_cmd("firefox chatgpt.com"), { i
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"))
 
 -- Screenshots
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("grim -t jpeg -q 95 -g \"$(hyprctl clients | awk '/at:/ {x=int($2); y=int($3)} /size:/ {w=int($2); h=int($3); printf \"%d,%d %dx%d\\n\", x, y, w, h}' | slurp)\" \"" .. screenshot_path .. "\" && notify-send -u low -a \"Screenshot Saved\" \"Window captured\""))
-hl.bind("PRINT", hl.dsp.exec_cmd("grim -t jpeg -q 95 -g \"$(slurp -or)\" \"" .. screenshot_path .. "\" && notify-send -u low -a \"Screenshot Saved\" \"Screen captured\""))
-hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("grim -t jpeg -q 95 -g \"$(slurp)\" \"" .. screenshot_path .. "\" && notify-send -u low -a \"Screenshot Saved\" \"Window captured\""))
+local function screenshot_cmd(geometry_cmd, message)
+	local geometry_arg = ""
+
+	if geometry_cmd ~= nil and geometry_cmd ~= "" then
+		geometry_arg = "-g \"$(" .. geometry_cmd .. ")\" "
+	end
+
+	return
+		"mkdir -p \"$(dirname \"" .. screenshot_path .. "\")\" && " ..
+		"grim -t jpeg -q 95 " .. geometry_arg .. "\"" .. screenshot_path .. "\" && " ..
+		"notify-send -u low -a \"Screenshot Saved\" \"" .. message .. "\""
+end
+
+local active_window_geometry =
+	"hyprctl activewindow | awk '" ..
+	"/^[[:space:]]*at:/ { split($2, a, \",\"); x=a[1]; y=a[2] } " ..
+	"/^[[:space:]]*size:/ { split($2, s, \",\"); w=s[1]; h=s[2] } " ..
+	"END { if (w > 0 && h > 0) printf \"%d,%d %dx%d\\n\", x, y, w, h; else exit 1 }" ..
+	"'"
+
+hl.bind("PRINT", hl.dsp.exec_cmd(
+	screenshot_cmd(nil, "Screen captured")
+))
+
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd(
+	screenshot_cmd(active_window_geometry, "Window captured")
+))
+
+hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(
+	screenshot_cmd("slurp", "Region captured")
+))
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprmt -i eDP-1 -e HDMI-A-1 overlay"))
