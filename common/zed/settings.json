@@ -7,16 +7,38 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "cli_default_open_behavior": "existing_window",
-  "outline_panel": {
-    "dock": "left",
+  "active_pane_modifiers": {},
+  "cursor_blink": false,
+  "buffer_font_size": 14.0,
+  "semantic_tokens": "combined",
+  "diff_view_style": "unified",
+  "language_models": {
+    "opencode": {
+      "show_zen_models": false,
+      "show_go_models": false,
+    },
   },
+  "cli_default_open_behavior": "new_window",
   "collaboration_panel": {
-    "dock": "left",
+    "button": false,
   },
   "buffer_font_family": "Noto Sans Mono",
-  "agent_servers": {},
+  "agent_servers": {
+    "codex-acp": {
+      "default_config_options": {
+        "mode": "full-access",
+        "reasoning_effort": "medium",
+        "model": "gpt-5.5",
+      },
+      "type": "registry",
+    },
+  },
   "terminal": {
+    "flexible": false,
+    "cursor_shape": "bar",
+    "bell": "system",
+    "show_count_badge": true,
+    "working_directory": "current_file_directory",
     "font_family": "Noto Sans Mono",
   },
   "git": {
@@ -25,11 +47,15 @@
     },
   },
   "git_panel": {
-    "dock": "left",
+    "sort_by_path": true,
+    "show_count_badge": true,
+    "file_icons": true,
+    "dock": "right",
     "tree_view": true,
   },
   "project_panel": {
-    "dock": "left",
+    "git_status_indicator": true,
+    "dock": "right",
     "diagnostic_badges": true,
   },
   "window_decorations": "server",
@@ -43,36 +69,61 @@
   },
   "autoscroll_on_clicks": true,
   "icon_theme": {
-    "mode": "dark",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },
   "edit_predictions": {
-    "provider": "copilot",
+    "allow_data_collection": "no",
   },
   "show_edit_predictions": true,
-  "context_servers": {},
+  "context_servers": {
+    "Forgejo": {
+      "enabled": true,
+      "remote": false,
+      "command": "forgejo-mcp",
+      "args": ["--transport", "stdio", "--url", "https://codeberg.org"],
+      "env": {
+        "FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0",
+        "FORGEJO_ACCESS_TOKEN": "",
+      },
+    },
+    "mcp-server-context7": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "context7_api_key": "",
+      },
+    },
+  },
   "ui_font_family": ".SystemUIFont",
   "auto_update": false,
   "agent": {
+    "default_width": 360.0,
+    "flexible": false,
+    "dock": "left",
+    "tool_permissions": {
+      "tools": {
+        "mcp:mcp-server-context7:resolve-library-id": {
+          "default": "allow",
+        },
+        "mcp:mcp-server-context7:query-docs": {
+          "default": "allow",
+        },
+      },
+    },
     "show_turn_stats": true,
     "inline_assistant_model": {
       "provider": "copilot_chat",
-      "model": "claude-sonnet-4.5",
+      "model": "gpt-5.4-mini",
     },
     "default_profile": "write",
     "default_model": {
-      "effort": "high",
-      "enable_thinking": true,
-      "provider": "copilot_chat",
-      "model": "gemini-3.1-pro-preview",
+      "enable_thinking": false,
+      "provider": "opencode",
+      "model": "free/big-pickle",
     },
     "model_parameters": [],
     "enable_feedback": false,
-  },
-  "audio": {
-    "experimental.legacy_audio_compatible": false,
-    "experimental.rodio_audio": true,
   },
   "calls": {
     "mute_on_join": true,
@@ -87,6 +138,7 @@
     "git_status": true,
   },
   "title_bar": {
+    "show_user_picture": false,
     "show_branch_status_icon": true,
     "show_sign_in": false,
   },
@@ -115,7 +167,6 @@
     "metrics": false,
   },
   "theme": {
-    "mode": "dark",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },
