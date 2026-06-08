@@ -60,8 +60,8 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ashell_cmd("volume-up", "wpctl s
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ashell_cmd("volume-down", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")), { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ashell_cmd("volume-toggle-mute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")), { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(ashell_cmd("microphone-toggle-mute", "flock -n /tmp/micmute-$UID.lock -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && sleep 0.2; rm -f /tmp/micmute-$UID.lock'")), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(ashell_cmd("brightness-up", home .. "/.config/hypr/scripts/zlux u")), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ashell_cmd("brightness-down", home .. "/.config/hypr/scripts/zlux d")), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("ashell msg brightness-up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("ashell msg brightness-down"), { locked = true, repeating = true })
 
 -- Touchpad toggle
 local touchpad = {
