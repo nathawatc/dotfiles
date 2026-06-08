@@ -5,6 +5,9 @@ pub fn build(b: *std.Build) void {
     const optimize = b.standardOptimizeOption(.{
         .preferred_optimize_mode = .ReleaseFast,
     });
+    const brightness_control = b.option(bool, "brightness-control", "Enable direct brightness up/down control") orelse false;
+    const options = b.addOptions();
+    options.addOption(bool, "brightness_control", brightness_control);
 
     const exe = b.addExecutable(.{
         .name = "zlux",
@@ -16,8 +19,9 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
+    exe.root_module.addOptions("build_options", options);
     exe.root_module.strip = true;
-    exe.lto = .full;
+    exe.lto = if (optimize == .Debug) .none else .full;
 
     b.installArtifact(exe);
 }

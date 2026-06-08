@@ -1,7 +1,7 @@
 # ZLux
 
-Zig tool. Set AMD GPU backlight (`/sys/class/backlight/amdgpu_bl1/brightness`).
-20 steps (5%).
+Zig tool. Save/restore AMD GPU backlight (`/sys/class/backlight/amdgpu_bl1/brightness`).
+Direct brightness up/down control is optional.
 
 ## Why
 
@@ -25,6 +25,26 @@ real	0m0.001s
 zig build --release=fast
 ```
 
+Default commands:
+
+```bash
+zlux s
+zlux r
+```
+
+Brightness control build:
+
+```bash
+zig build --release=fast -Dbrightness-control=true
+```
+
+Commands with feature enabled:
+
+```bash
+zlux u
+zlux d
+```
+
 ## Permissions
 
 Need write access to `brightness` file. Add udev rule (`/etc/udev/rules.d/backlight.rules`):
@@ -36,11 +56,29 @@ ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="amdgpu_bl1", RUN+="/usr/bin/chmo
 
 Add user to `video` group.
 
-## Hyprland Bind
+## Hyprland Bind (Optional)
+
+Requires `-Dbrightness-control=true`. Optional since AShell 0.9.0
+can handle brightness control and OSD itself.
+
+### Direct Bind
 
 ```lua
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux u"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux d"), { locked = true, repeating = true })
+```
+
+### AShell 0.9.0 Fallback
+
+```lua
+local function ashell_cmd(command, fallback)
+    return "ashell msg " .. command .. "; " ..
+        "status=$?; " ..
+        "if [ \"$status\" -eq 111 ]; then " .. fallback .. "; else exit \"$status\"; fi"
+end
+
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(ashell_cmd("brightness-up", home .. "/.config/hypr/scripts/zlux u")), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ashell_cmd("brightness-down", home .. "/.config/hypr/scripts/zlux d")), { locked = true, repeating = true })
 ```
 
 ## Hypridle Bind

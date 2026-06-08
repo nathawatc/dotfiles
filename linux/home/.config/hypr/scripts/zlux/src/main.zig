@@ -1,4 +1,5 @@
 const std = @import("std");
+const build_options = @import("build_options");
 
 const BL_DIR = "/sys/class/backlight/amdgpu_bl1/";
 const CUR_FILE = BL_DIR ++ "brightness";
@@ -14,7 +15,11 @@ pub fn main(init: std.process.Init.Minimal) void {
     const is_down = arg[0] == 'd';
     const is_save = arg[0] == 's';
     const is_restore = arg[0] == 'r';
-    if (!is_up and !is_down and !is_save and !is_restore) return;
+    if (comptime build_options.brightness_control) {
+        if (!is_up and !is_down and !is_save and !is_restore) return;
+    } else {
+        if (!is_save and !is_restore) return;
+    }
 
     if (is_restore) {
         const state_fd = std.os.linux.open(STATE_FILE, .{ .ACCMODE = .RDONLY }, 0);
@@ -56,8 +61,14 @@ pub fn main(init: std.process.Init.Minimal) void {
         return;
     }
 
+    if (comptime build_options.brightness_control) {
+        if (is_up or is_down) changeBrightness(@as(i32, @intCast(fd)), is_up, cur_buf[0..cur_len]);
+    }
+}
+
+fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8) void {
     var cur_val: u32 = 0;
-    for (cur_buf[0..cur_len]) |c| {
+    for (cur_buf) |c| {
         if (c < '0' or c > '9') break;
         cur_val = cur_val * 10 + (c - '0');
     }
@@ -66,7 +77,7 @@ pub fn main(init: std.process.Init.Minimal) void {
 
     if (is_up) {
         if (cur_step < 20) cur_step += 1;
-    } else if (is_down) {
+    } else {
         if (cur_step > 0) cur_step -= 1;
     }
 
@@ -90,5 +101,5 @@ pub fn main(init: std.process.Init.Minimal) void {
         }
     }
 
-    _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), out_buf[i..16].ptr, out_buf.len - i, 0);
+    _ = std.os.linux.pwrite(fd, out_buf[i..16].ptr, out_buf.len - i, 0);
 }
