@@ -50,12 +50,18 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("flock -n /tmp/micmute-$UID.lock -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && sleep 0.2; rm -f /tmp/micmute-$UID.lock'"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux u"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux d"), { locked = true, repeating = true })
+local function ashell_cmd(command, fallback)
+    return "ashell msg " .. command .. "; " ..
+        "status=$?; " ..
+        "if [ \"$status\" -eq 111 ]; then " .. fallback .. "; else exit \"$status\"; fi"
+end
+
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ashell_cmd("volume-up", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+")), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ashell_cmd("volume-down", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ashell_cmd("volume-toggle-mute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(ashell_cmd("microphone-toggle-mute", "flock -n /tmp/micmute-$UID.lock -c 'wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && sleep 0.2; rm -f /tmp/micmute-$UID.lock'")), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(ashell_cmd("brightness-up", home .. "/.config/hypr/scripts/zlux u")), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ashell_cmd("brightness-down", home .. "/.config/hypr/scripts/zlux d")), { locked = true, repeating = true })
 
 -- Touchpad toggle
 local touchpad = {
