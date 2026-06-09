@@ -123,6 +123,7 @@ hl.config({
         fullscreen_on_one_column = true,
     },
     misc = {
+        disable_splash_rendering = true,
         force_default_wallpaper = 0,
     },
     binds = {
