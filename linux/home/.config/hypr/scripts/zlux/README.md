@@ -72,9 +72,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/
 
 ```lua
 local function ashell_cmd(command, fallback)
-    return "ashell msg " .. command .. "; " ..
-        "status=$?; " ..
-        "if [ \"$status\" -eq 111 ]; then " .. fallback .. "; else exit \"$status\"; fi"
+		return "ashell msg " .. command .. "; " ..
+				"status=$?; " ..
+				"if [ \"$status\" -eq 111 ]; then " .. fallback .. "; else exit \"$status\"; fi"
 end
 
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(ashell_cmd("brightness-up", home .. "/.config/hypr/scripts/zlux u")), { locked = true, repeating = true })

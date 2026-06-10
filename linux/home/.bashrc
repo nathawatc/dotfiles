@@ -17,5 +17,5 @@ alias ls='ls --color=auto'
 PS1='[\u:\W]\$ '
 
 if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
-    exec start-hyprland
+	exec start-hyprland
 fi

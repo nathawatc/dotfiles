@@ -1,8 +1,8 @@
 hl.config({
-    ecosystem = {
-        no_donation_nag = true,
-        enforce_permissions = true,
-    },
+	ecosystem = {
+		no_donation_nag = true,
+		enforce_permissions = true,
+	},
 })
 
 hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")

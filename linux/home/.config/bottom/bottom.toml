@@ -49,25 +49,25 @@ selected_text = {color = "#11111b", bg_color = "#cba6f7"}
 disabled_text = {color = "#1e1e2e"}
 
 [[row]]
-    ratio=7
-    [[row.child]]
-        ratio=2
-        [[row.child.child]]
-            type="cpu"
-        [[row.child.child]]
-            type="mem"
-        [[row.child.child]]
-            type="net"
-    [[row.child]]
-        ratio=1
-        [[row.child.child]]
-            type="battery"
-        [[row.child.child]]
-            type="temp"
-        [[row.child.child]]
-            type="disk"
+	ratio=7
+	[[row.child]]
+		ratio=2
+		[[row.child.child]]
+			type="cpu"
+		[[row.child.child]]
+			type="mem"
+		[[row.child.child]]
+			type="net"
+	[[row.child]]
+		ratio=1
+		[[row.child.child]]
+			type="battery"
+		[[row.child.child]]
+			type="temp"
+		[[row.child.child]]
+			type="disk"
 [[row]]
-    ratio=3
-    [[row.child]]
-        type="proc"
-        default=true
+	ratio=3
+	[[row.child]]
+		type="proc"
+		default=true
