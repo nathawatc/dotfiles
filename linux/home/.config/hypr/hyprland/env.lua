@@ -16,7 +16,6 @@ hl.env("XCURSOR_SIZE", "18")
 hl.env("HYPRCURSOR_SIZE", "18")
 
 hl.env("TERMINAL", "foot")
-hl.env("EDITOR", "micro")
 
 hl.env("ENABLE_LAYER_MESA_ANTI_LAG", "1")
 
