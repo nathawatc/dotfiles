@@ -1,12 +1,12 @@
 [options]
 background = 1e1e2e
-overlay_text_color=cdd6f4
-overlay_background_color=11111b
+overlay_text_color = cdd6f4
+overlay_background_color = 11111b
 title_text = $imv_current_file — imv
 
 [binds]
-y             = exec echo -n $imv_current_file | wl-copy
-<Escape>      = quit
-<Ctrl+r>       = rotate by 90
+y = exec echo -n $imv_current_file | wl-copy
+<Escape> = quit
+<Ctrl+r> = rotate by 90
 <Ctrl+Shift+R> = rotate by -90
 <Shift+Delete> = exec rm "$imv_current_file" && imv-msg $imv_pid close
