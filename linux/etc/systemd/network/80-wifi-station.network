@@ -1,0 +1,10 @@
+# Based on 80-wifi-station.network.example.
+
+[Match]
+Type=wlan
+WLANInterfaceType=station
+SSID=*
+
+[Network]
+DHCP=yes
+MulticastDNS=yes
