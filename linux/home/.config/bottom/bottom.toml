@@ -1,26 +1,42 @@
 [flags]
 rate = "500ms"
 hide_time = true
-hide_table_gap = true
+table_gap = "none"
 battery = true
-process_memory_as_value = true
-tree = true
-network_use_log = true
-hide_k_threads = true
-free_arc = true
 retention = "5m"
+
+[processes]
+hide_k_threads = true
+default_memory_value = true
+default_tree = true
+
+[cpu]
+show_decimal = true
+
+[disk_io_graph]
+use_log = true
+
+[memory_graph]
+free_arc = true
+short_gpu_names = true
+
+[network_graph]
+use_log = true
 
 [styles.cpu]
 all_entry_color = "#f5e0dc"
 avg_entry_color = "#eba0ac"
 cpu_core_colors = ["#f38ba8","#fab387","#f9e2af","#a6e3a1","#74c7ec","#cba6f7"]
 
+[styles.temp_graph]
+temp_graph_colour_styles = ["#cba6f7", "#f9e2af", "#89dceb", "#a6e3a1", "#74c7ec", "#f38ba8"]
+
 [styles.memory]
 ram_color = "#a6e3a1"
 cache_color = "#f38ba8"
 swap_color = "#fab387"
-gpu_colors = ["#74c7ec","#cba6f7","#f38ba8","#fab387","#f9e2af","#a6e3a1"]
 arc_color = "#89dceb"
+gpu_colors = ["#74c7ec","#cba6f7","#f38ba8","#fab387","#f9e2af","#a6e3a1"]
 
 [styles.network]
 rx_color = "#a6e3a1"
@@ -48,10 +64,11 @@ text = {color = "#cdd6f4"}
 selected_text = {color = "#11111b", bg_color = "#cba6f7"}
 disabled_text = {color = "#1e1e2e"}
 
+thread_text = {color = "#cba6f7"}
+
 [[row]]
 	ratio=7
 	[[row.child]]
-		ratio=2
 		[[row.child.child]]
 			type="cpu"
 		[[row.child.child]]
@@ -59,13 +76,12 @@ disabled_text = {color = "#1e1e2e"}
 		[[row.child.child]]
 			type="net"
 	[[row.child]]
-		ratio=1
+		[[row.child.child]]
+			type="temp_graph"
+		[[row.child.child]]
+			type="disk_io_graph"
 		[[row.child.child]]
 			type="battery"
-		[[row.child.child]]
-			type="temp"
-		[[row.child.child]]
-			type="disk"
 [[row]]
 	ratio=3
 	[[row.child]]
