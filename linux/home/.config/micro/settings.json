@@ -1,7 +1,10 @@
 {
-    "colorscheme": "catppuccin-mocha",
-    "mkparents": true,
-    "softwrap": true,
-    "truecolor": "on",
-    "wordwrap": true
+	"colorscheme": "catppuccin-mocha",
+	"mkparents": true,
+	"rmtrailingws": true,
+	"savehistory": false,
+	"scrollbar": true,
+	"scrollbarchar": " ",
+	"sucmd": "run0",
+	"truecolor": "on"
 }
