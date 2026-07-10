@@ -7,173 +7,183 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-	"show_whitespaces": "all",
-	"hard_tabs": true,
-	"active_pane_modifiers": {},
-	"cursor_blink": false,
-	"buffer_font_size": 14.0,
-	"semantic_tokens": "combined",
-	"diff_view_style": "split",
-	"language_models": {
-		"opencode": {
-			"show_zen_models": false,
-			"show_go_models": false,
-		},
-	},
-	"cli_default_open_behavior": "new_window",
-	"collaboration_panel": {
-		"button": false,
-	},
-	"buffer_font_family": "Noto Sans Mono",
-	"agent_servers": {
-		"codex-acp": {
-			"default_config_options": {
-				"mode": "full-access",
-				"reasoning_effort": "medium",
-				"model": "gpt-5.5",
-			},
-			"type": "registry",
-		},
-	},
-	"terminal": {
-		"flexible": false,
-		"cursor_shape": "bar",
-		"bell": "system",
-		"show_count_badge": true,
-		"working_directory": "current_file_directory",
-		"font_family": "Noto Sans Mono",
-	},
-	"git": {
-		"inline_blame": {
-			"show_commit_summary": true,
-		},
-	},
-	"git_panel": {
-		"sort_by_path": true,
-		"show_count_badge": true,
-		"file_icons": true,
-		"dock": "right",
-		"tree_view": true,
-	},
-	"project_panel": {
-		"git_status_indicator": true,
-		"dock": "right",
-		"diagnostic_badges": true,
-	},
-	"window_decorations": "server",
-	"status_bar": {
-		"show_active_file": false,
-		"active_encoding_button": "enabled",
-	},
-	"colorize_brackets": true,
-	"soft_wrap": "editor_width",
-	"vim": {
-		"use_smartcase_find": true,
-	},
-	"autoscroll_on_clicks": true,
-	"icon_theme": {
-		"light": "Catppuccin Latte",
-		"dark": "Catppuccin Mocha",
-	},
-	"edit_predictions": {
-		"allow_data_collection": "no",
-	},
-	"show_edit_predictions": true,
-	"context_servers": {
-		"Forgejo": {
-    "enabled": true,
-			"remote": false,
-			"command": "forgejo-mcp",
-			"args": ["--transport", "stdio", "--url", "https://codeberg.org"],
-			"env": {
-				"FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0",
-				"FORGEJO_ACCESS_TOKEN": "",
-			},
-		},
-		"mcp-server-context7": {
-    "enabled": true,
-			"remote": false,
-			"settings": {
-				"context7_api_key": "",
-			},
-		},
-	},
-	"ui_font_family": ".SystemUIFont",
-	"auto_update": false,
-	"agent": {
-		"default_width": 360.0,
-		"flexible": false,
-		"dock": "left",
-		"tool_permissions": {
-			"tools": {
-				"terminal": {
-					"default": "allow",
-				},
-				"mcp:mcp-server-context7:resolve-library-id": {
-					"default": "allow",
-				},
-				"mcp:mcp-server-context7:query-docs": {
-					"default": "allow",
-				},
-			},
-		},
-		"show_turn_stats": true,
-		"inline_assistant_model": {
-			"provider": "copilot_chat",
-			"model": "gpt-5.4-mini",
-		},
-		"default_profile": "write",
-		"default_model": {
-			"enable_thinking": false,
-			"provider": "opencode",
-			"model": "free/big-pickle",
-		},
-		"model_parameters": [],
-		"enable_feedback": false,
-	},
-	"calls": {
-		"mute_on_join": true,
-	},
-	"preview_tabs": {
-		"enable_keep_preview_on_code_navigation": true,
-		"enable_preview_from_file_finder": true,
-	},
-	"tabs": {
-		"show_diagnostics": "all",
-		"file_icons": true,
-		"git_status": true,
-	},
-	"title_bar": {
-		"show_user_picture": false,
-		"show_branch_status_icon": true,
-		"show_sign_in": false,
-	},
-	"use_smartcase_search": true,
-	"diagnostics": {
-		"inline": {
-			"enabled": true,
-		},
-	},
-	"prettier": {
-		"allowed": true,
-	},
-	"inlay_hints": {
-		"enabled": true,
-	},
-	"toolbar": {
-		"code_actions": true,
-	},
-	"minimap": {
-		"show": "auto",
-	},
-	"show_signature_help_after_edits": true,
-	"auto_signature_help": true,
-	"telemetry": {
-		"diagnostics": false,
-		"metrics": false,
-	},
-	"theme": {
-		"light": "Catppuccin Latte",
-		"dark": "Catppuccin Mocha",
-	},
+    "focus_follows_mouse": {
+        "enabled": true
+    },
+    "code_lens": "menu",
+    "auto_signature_help": true,
+    "show_signature_help_after_edits": true,
+    "cli_default_open_behavior": "new_window",
+    "restore_on_startup": "last_workspace",
+    "format_on_save": "on",
+    "hard_tabs": true,
+    "languages": {
+        "Python": {
+            "hard_tabs": false
+        },
+        "Rust": {
+            "hard_tabs": false,
+        },
+        "YAML": {
+            "hard_tabs": false,
+        },
+        "Zig": {
+            "hard_tabs": false,
+        },
+    },
+    "cursor_blink": false,
+    "buffer_font_size": 14.0,
+    "buffer_font_family": "Noto Sans Mono",
+    "ui_font_family": ".SystemUIFont",
+    "semantic_tokens": "combined",
+    "window_decorations": "server",
+    "colorize_brackets": true,
+    "autoscroll_on_clicks": true,
+    "use_smartcase_search": true,
+    "language_models": {
+        "opencode": {
+            "show_zen_models": false,
+            "show_go_models": false,
+        },
+    },
+    "collaboration_panel": {
+        "button": false,
+    },
+    "agent_servers": {
+        "codex-acp": {
+            "default_config_options": {
+                "mode": "agent-full-access",
+                "reasoning_effort": "medium",
+                "model": "gpt-5.5",
+            },
+            "type": "registry",
+        },
+    },
+    "terminal": {
+        "env": {
+            "GIT_EDITOR": "zeditor --wait"
+        },
+        "flexible": false,
+        "cursor_shape": "bar",
+        "bell": "system",
+        "show_count_badge": true,
+        "working_directory": "current_file_directory",
+        "font_family": "Noto Sans Mono",
+    },
+    "git": {
+        "inline_blame": {
+            "show_commit_summary": true,
+        },
+    },
+    "git_panel": {
+        "commit_title_max_length": 72,
+        "show_count_badge": true,
+        "file_icons": true,
+        "tree_view": true,
+    },
+    "project_panel": {
+        "git_status_indicator": true,
+        "diagnostic_badges": true,
+    },
+    "status_bar": {
+        "line_endings_button": true,
+        "active_encoding_button": "enabled",
+    },
+    "vim": {
+        "use_smartcase_find": true,
+    },
+    "icon_theme": {
+        "mode": "system",
+        "light": "Catppuccin Latte",
+        "dark": "Catppuccin Mocha",
+    },
+    "theme": {
+        "mode": "system",
+        "light": "Catppuccin Latte",
+        "dark": "Catppuccin Mocha",
+    },
+    "edit_predictions": {
+        "allow_data_collection": "no",
+    },
+    "context_servers": {
+        "mcp-server-context7": {
+            "enabled": true,
+            "remote": false,
+            "settings": {
+                "context7_api_key": "",
+            },
+        },
+    },
+    "auto_update": false,
+    "agent": {
+        "default_width": 380.0,
+        "terminal_init_command": "codex",
+        "flexible": false,
+        "tool_permissions": {
+            "tools": {
+                "search_web": {
+                    "default": "allow"
+                },
+                "skill": {
+                    "default": "allow"
+                },
+                "terminal": {
+                    "default": "allow",
+                },
+                "mcp:mcp-server-context7:resolve-library-id": {
+                    "default": "allow",
+                },
+                "mcp:mcp-server-context7:query-docs": {
+                    "default": "allow",
+                },
+            },
+        },
+        "show_turn_stats": true,
+        "inline_assistant_model": {
+            "provider": "copilot_chat",
+            "model": "mai-code-1-flash-picker",
+        },
+        "default_model": {
+            "speed": "standard",
+            "enable_thinking": false,
+            "provider": "opencode",
+            "model": "free/big-pickle",
+        },
+        "enable_feedback": false,
+    },
+    "calls": {
+        "mute_on_join": true,
+    },
+    "preview_tabs": {
+        "enable_preview_multibuffer_from_code_navigation": true,
+        "enable_keep_preview_on_code_navigation": true,
+        "enable_preview_from_file_finder": true,
+    },
+    "tabs": {
+        "show_diagnostics": "errors",
+        "file_icons": true,
+        "git_status": true,
+    },
+    "title_bar": {
+        "show_user_picture": false,
+        "show_branch_status_icon": true,
+        "show_sign_in": false,
+    },
+    "prettier": {
+        "allowed": true,
+    },
+    "inlay_hints": {
+        "show_parameter_hints": false,
+        "show_value_hints": true,
+        "show_other_hints": false,
+        "show_background": false,
+        "enabled": true
+    },
+    "toolbar": {
+        "code_actions": true,
+    },
+    "telemetry": {
+        "diagnostics": false,
+        "metrics": false,
+    },
 }
