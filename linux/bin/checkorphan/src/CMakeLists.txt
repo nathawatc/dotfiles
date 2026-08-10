@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(checkorphan VERSION 1.0.0 LANGUAGES CXX)
+project(checkorphan VERSION 1.0.1 LANGUAGES CXX)
 
 # Standard
 set(CMAKE_CXX_STANDARD 17)
@@ -61,7 +61,7 @@ endif()
 # Linker flags (Release only)
 target_link_options(checkorphan PRIVATE
 	$<$<CONFIG:Release>:
-		-Wl,--gc-sections          # strip dead sections (pairs with -ffunction/data-sections)
+		-Wl,--gc-sections          # strip dead sections
 		-Wl,-O1                    # linker symbol table optimizations
 		-Wl,--as-needed            # only link libraries actually referenced
 	>
@@ -82,5 +82,6 @@ if(CMAKE_BUILD_TYPE STREQUAL "Release")
 endif()
 
 # Summary
-message(STATUS "Compiler     : ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
+message(STATUS
+        "Compiler     : ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")
 message(STATUS "Install path : ${CMAKE_INSTALL_PREFIX}/bin")

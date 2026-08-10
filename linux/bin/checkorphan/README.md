@@ -7,7 +7,7 @@ Finds and optionally removes orphan packages on Arch Linux using libalpm.
 1. Loads the local package database via libalpm
 2. Iterates all packages, filters for `ALPM_PKG_REASON_DEPEND`
 3. Calls `alpm_pkg_compute_requiredby()` — packages with empty list are orphans
-4. Prompts to remove orphans with `sudo pacman -Rns`
+4. Prompts to remove orphans with `run0 pacman -Rns`
 
 ## Building
 

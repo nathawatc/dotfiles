@@ -77,7 +77,7 @@ int main() {
 	if (!response.empty() && (response[0] == 'y' || response[0] == 'Y')) {
 		std::cout << color_cyan << "Removing packages..." << color_nc << "\n";
 
-		std::string remCmd = "sudo pacman -Rns";
+		std::string remCmd = "run0 pacman -Rns";
 		remCmd.reserve(remCmd.size() + orphans.size() * 64);
 		for (const auto &o : orphans) {
 			remCmd.append(" ");
