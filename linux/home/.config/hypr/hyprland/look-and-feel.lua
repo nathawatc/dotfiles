@@ -100,6 +100,15 @@ hl.window_rule({
 	},
 	immediate = true,
 })
+hl.window_rule({
+	name = "xfce-polkit-overlay",
+	match = {
+		class = "xfce-polkit",
+	},
+	float = true,
+	size = { 415, 270 },
+	center = true,
+})
 
 hl.workspace_rule({
 	workspace = "w[tv1]",

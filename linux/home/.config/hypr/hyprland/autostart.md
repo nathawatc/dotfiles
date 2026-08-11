@@ -26,7 +26,7 @@ To mirror this configuration, enable these services once in your terminal:
 
 ```bash
 systemctl --user enable hypridle.service
-systemctl --user enable hyprpolkitagent.service
+systemctl --user enable xfce-polkit.service
 systemctl --user enable pipewire-dolby.service
 ```
 
@@ -43,7 +43,7 @@ See [autostart.lua](https://codeberg.org/nathawat/dotfiles/raw/branch/main/linux
 
 It fires `systemctl --user start hyprland-session.target`. This single command
 triggers `graphical-session.target`, which safely wakes up both `hypridle` and
-`hyprpolkitagent` after the Wayland display environment is fully ready.
+`xfce-polkit` after the Wayland display environment is fully ready.
 
 #### On Shutdown
 
