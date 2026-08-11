@@ -28,6 +28,7 @@ To mirror this configuration, enable these services once in your terminal:
 systemctl --user enable hypridle.service
 systemctl --user enable xfce-polkit.service
 systemctl --user enable pipewire-dolby.service
+systemctl --user enable ashell.service
 ```
 
 ## Hyprland
