@@ -95,17 +95,18 @@ hl.bind(mainMod .. " + SHIFT + F23", hl.dsp.exec_cmd("firefox chatgpt.com"), { i
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"))
 
 -- Screenshots
-local function screenshot_cmd(geometry_cmd, message)
+local function screenshot_cmd(geometry)
 	local geometry_arg = ""
 
-	if geometry_cmd ~= nil and geometry_cmd ~= "" then
-		geometry_arg = "-g \"$(" .. geometry_cmd .. ")\" "
+	if geometry == true then
+		geometry_arg = " -g"
+	elseif geometry ~= nil and geometry ~= "" then
+		geometry_arg = " -g \"$(" .. geometry .. ")\""
 	end
 
 	return
 		"mkdir -p \"$(dirname \"" .. screenshot_path .. "\")\" && " ..
-		"grim -t jpeg -q 95 " .. geometry_arg .. "\"" .. screenshot_path .. "\" && " ..
-		"notify-send -u low -a \"Screenshot Saved\" \"" .. message .. "\""
+		"wayshot \"" .. screenshot_path .. "\"" .. geometry_arg
 end
 
 local active_window_geometry =
@@ -115,16 +116,19 @@ local active_window_geometry =
 	"END { if (w > 0 && h > 0) printf \"%d,%d %dx%d\\n\", x, y, w, h; else exit 1 }" ..
 	"'"
 
+-- Fullscreen
 hl.bind("PRINT", hl.dsp.exec_cmd(
-	screenshot_cmd(nil, "Screen captured")
+	screenshot_cmd(nil)
 ))
 
+-- Active window
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd(
-	screenshot_cmd(active_window_geometry, "Window captured")
+	screenshot_cmd(active_window_geometry)
 ))
 
+-- Interactive region
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd(
-	screenshot_cmd("slurp", "Region captured")
+	screenshot_cmd(true)
 ))
 
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprmt -i eDP-1 -e HDMI-A-1 overlay"))
