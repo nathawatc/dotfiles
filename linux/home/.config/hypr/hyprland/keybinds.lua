@@ -85,11 +85,11 @@ end, {
 })
 
 -- firefox
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("librewolf"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("librewolf --private-window"))
 
 -- Copilot key
-hl.bind(mainMod .. " + SHIFT + F23", hl.dsp.exec_cmd("firefox chatgpt.com"), { ignore_mods = true })
+hl.bind(mainMod .. " + SHIFT + F23", hl.dsp.exec_cmd('xdg-open "https://chatgpt.com"'), { ignore_mods = true })
 
 -- Screen lock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof waylock || waylock -init-color 0x585b70 -input-color 0xcba6f7 -fail-color 0xf38ba8"))
