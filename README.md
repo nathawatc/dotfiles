@@ -14,9 +14,9 @@ The repository is divided into platform-specific and cross-platform configuratio
 
 ### checkorphan
 
-Located in `linux/bin/checkorphan`. A multi-threaded C++ utility for Arch Linux
+Located in `linux/usr/local/bin/checkorphan`. A C++ utility for Arch Linux
 that manually verifies package dependencies using `pacman -Qi`. It identifies.
-[See more](linux/bin/checkorphan/README.md)
+[See more](linux/usr/local/bin/checkorphan/README.md)
 
 ### zlux
 
