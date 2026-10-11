@@ -1,3 +1,0 @@
-[submodule "pipewire"]
-	path = linux/usr/lib/pipewire-dolby
-	url = ssh://git@codeberg.org/nathawat/pipewire-dolby-filter-chain.git
