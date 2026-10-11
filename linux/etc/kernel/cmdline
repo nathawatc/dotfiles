@@ -1,0 +1,1 @@
+init=/usr/lib/systemd/systemd nowatchdog rw root=UUID=<UUID> zswap.enabled=0 rcutree.enable_rcu_lazy=1 lockdown=integrity

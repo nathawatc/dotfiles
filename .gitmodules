@@ -1,9 +1,3 @@
-[submodule "fontconfig"]
-	path = linux/etc/fonts/conf.d/fontconfig
-	url = ssh://git@codeberg.org/nathawat/noto-fonts-thai-fix.git
 [submodule "pipewire"]
 	path = linux/usr/lib/pipewire-dolby
 	url = ssh://git@codeberg.org/nathawat/pipewire-dolby-filter-chain.git
-[submodule "hwdb.d"]
-	path = linux/etc/udev/hwdb.d
-	url = ssh://git@codeberg.org/nathawat/thinkbook-media-keys-fix.git

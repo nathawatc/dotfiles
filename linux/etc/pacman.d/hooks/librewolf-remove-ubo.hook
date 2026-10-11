@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/lib/librewolf/distribution/policies.json
+
+[Action]
+Description = Removing bundled uBlock Origin...
+When = PostTransaction
+Exec = /usr/bin/perl -0pi -e 's/,\s*"uBlock0\@raymondhill\.net"\s*:\s*\{[^{}]*\}//' /usr/lib/librewolf/distribution/policies.json
