@@ -1,0 +1,19 @@
+output eDP-1 {
+	position 60 1080
+	subpixel rgb
+	max_render_time off
+	adaptive_sync on
+	render_bit_depth 10
+	color_profile icc '~/.local/share/icc/LEN160WUXGA D6500 2.2 F-S XYZLUT+MTX.icc'
+	allow_tearing yes
+}
+
+output 'Lenovo Group Limited L22i-40 UNW0YL8L' {
+	mode 1920x1080@74.973Hz
+	position 0 0
+	subpixel rgb
+	max_render_time off
+	adaptive_sync on
+	color_profile icc '~/.local/share/icc/L22i-40 80cdm2 D6500 2.2 VF-S XYZLUT+MTX.icc'
+	allow_tearing off
+}

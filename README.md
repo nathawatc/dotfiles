@@ -7,8 +7,6 @@ Personal configuration repository, organized for modularity and clarity.
 The repository is divided into platform-specific and cross-platform configurations:
 
 - **`linux/`**: Linux-specific configurations.
-- **`common/`**: Cross-platform application settings.
-- **`deprecate/`**: Legacy configurations and experiments kept for reference.
 
 ## Custom Tools
 
@@ -20,16 +18,14 @@ that manually verifies package dependencies using `pacman -Qi`. It identifies.
 
 ### zlux
 
-Located in `linux/home/.config/hypr/scripts/zlux`. Zig tool for AMD GPU
-backlight control. [See more](linux/home/.config/hypr/scripts/zlux/README.md).
+Located in `linux/usr/local/bin/zlux`. Zig tool for AMD GPU
+backlight control. [See more](linux/usr/local/bin/zlux/README.md).
 
 ### Submodules
 
 This repository manages several external dependencies via git submodules:
 
-- `linux/home/.config/fontconfig`: Thai Noto font configurations.
 - `linux/usr/lib/pipewire-dolby`: Dolby filter chain for PipeWire.
-- `linux/etc/udev/hwdb.d`: Media key fixes for ThinkBook G7.
 
 ## License
 

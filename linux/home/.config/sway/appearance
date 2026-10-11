@@ -1,0 +1,14 @@
+swaybg_command -
+swaynag_command 'swaynag --background 1e1e2e --border cba6f7 --text cdd6f4 --button-background cba6f7 --button-text 11111b'
+xwayland disable
+default_border pixel 1
+gaps inner 1
+gaps outer 1
+smart_borders on
+smart_gaps on
+workspace_auto_back_and_forth yes
+
+for_window [app_id="^xfce-polkit$" title="^Authentication required$"] floating enable, resize set width 440 px height 220 px, move position center
+
+# Kill xfce-polkit's fprint dialog.
+for_window [app_id="^xfce-polkit$" title="^$"] kill

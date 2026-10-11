@@ -1,0 +1,6 @@
+include input
+include output
+include appearance
+include keybinds
+include autostart
+include /etc/sway/config.d/*

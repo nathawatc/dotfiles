@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <actions>
 <action>
-	<icon>utilities-terminal</icon>
-	<name>Open Terminal Here</name>
+	<icon>zed</icon>
+	<name>เปิด Zed ที่นี่</name>
 	<submenu></submenu>
-	<unique-id>1776936376859763-1</unique-id>
-	<command>foot --working-directory %f</command>
-	<description></description>
+	<unique-id>1790611118476902-1</unique-id>
+	<command>zeditor .</command>
+	<description>เปิด Zed ในโฟล์เดอร์ปัจจุบัน</description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<directories/>
+</action>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>เปิดเทอร์มินัลที่นี่</name>
+	<submenu></submenu>
+	<unique-id>1790492370190205-1</unique-id>
+	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
+	<description>เปิดเทอร์มินัลในโฟลเดอร์ปัจจุบัน</description>
 	<range></range>
 	<patterns>*</patterns>
 	<startup-notify/>
 	<directories/>
 </action>
 <action>
-	<icon>pinentry</icon>
-	<name>Open as Root</name>
+	<icon>emblem-encrypted-locked</icon>
+	<name>เปิดด้วยสิทธิ์ผู้ดูแลระบบ</name>
 	<submenu></submenu>
-	<unique-id>1776937575269875-1</unique-id>
+	<unique-id>1790566562003144-1</unique-id>
 	<command>thunar admin:///%f</command>
-	<description></description>
-	<range>*</range>
-	<patterns>*</patterns>
-	<directories/>
-</action>
-<action>
-	<icon>zed</icon>
-	<name>Open Zed Here</name>
-	<submenu></submenu>
-	<unique-id>1776938013998048-1</unique-id>
-	<command>cd %D | zeditor .</command>
-	<description></description>
+	<description>เปิดโฟลเดอร์นี้ด้วยสิทธิ์ root</description>
 	<range>*</range>
 	<patterns>*</patterns>
 	<directories/>

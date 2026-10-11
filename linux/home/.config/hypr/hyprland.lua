@@ -1,7 +1,0 @@
-require("hyprland.monitors")
-require("hyprland.autostart")
-require("hyprland.env")
-require("hyprland.permissions")
-require("hyprland.look-and-feel")
-require("hyprland.input")
-require("hyprland.keybinds")

@@ -7,183 +7,171 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-    "focus_follows_mouse": {
-        "enabled": true
-    },
-    "code_lens": "menu",
-    "auto_signature_help": true,
-    "show_signature_help_after_edits": true,
-    "cli_default_open_behavior": "new_window",
-    "restore_on_startup": "last_workspace",
-    "format_on_save": "on",
-    "hard_tabs": true,
-    "languages": {
-        "Python": {
-            "hard_tabs": false
-        },
-        "Rust": {
-            "hard_tabs": false,
-        },
-        "YAML": {
-            "hard_tabs": false,
-        },
-        "Zig": {
-            "hard_tabs": false,
-        },
-    },
-    "cursor_blink": false,
-    "buffer_font_size": 14.0,
-    "buffer_font_family": "Noto Sans Mono",
-    "ui_font_family": ".SystemUIFont",
-    "semantic_tokens": "combined",
-    "window_decorations": "server",
-    "colorize_brackets": true,
-    "autoscroll_on_clicks": true,
-    "use_smartcase_search": true,
-    "language_models": {
-        "opencode": {
-            "show_zen_models": false,
-            "show_go_models": false,
-        },
-    },
-    "collaboration_panel": {
-        "button": false,
-    },
-    "agent_servers": {
-        "codex-acp": {
-            "default_config_options": {
-                "mode": "agent-full-access",
-                "reasoning_effort": "medium",
-                "model": "gpt-5.5",
-            },
-            "type": "registry",
-        },
-    },
-    "terminal": {
-        "env": {
-            "GIT_EDITOR": "zeditor --wait"
-        },
-        "flexible": false,
-        "cursor_shape": "bar",
-        "bell": "system",
-        "show_count_badge": true,
-        "working_directory": "current_file_directory",
-        "font_family": "Noto Sans Mono",
-    },
-    "git": {
-        "inline_blame": {
-            "show_commit_summary": true,
-        },
-    },
-    "git_panel": {
-        "commit_title_max_length": 72,
-        "show_count_badge": true,
-        "file_icons": true,
-        "tree_view": true,
-    },
-    "project_panel": {
-        "git_status_indicator": true,
-        "diagnostic_badges": true,
-    },
-    "status_bar": {
-        "line_endings_button": true,
-        "active_encoding_button": "enabled",
-    },
-    "vim": {
-        "use_smartcase_find": true,
-    },
-    "icon_theme": {
-        "mode": "system",
-        "light": "Catppuccin Latte",
-        "dark": "Catppuccin Mocha",
-    },
-    "theme": {
-        "mode": "system",
-        "light": "Catppuccin Latte",
-        "dark": "Catppuccin Mocha",
-    },
-    "edit_predictions": {
-        "allow_data_collection": "no",
-    },
-    "context_servers": {
-        "mcp-server-context7": {
-            "enabled": true,
-            "remote": false,
-            "settings": {
-                "context7_api_key": "",
-            },
-        },
-    },
-    "auto_update": false,
-    "agent": {
-        "default_width": 380.0,
-        "terminal_init_command": "codex",
-        "flexible": false,
-        "tool_permissions": {
-            "tools": {
-                "search_web": {
-                    "default": "allow"
-                },
-                "skill": {
-                    "default": "allow"
-                },
-                "terminal": {
-                    "default": "allow",
-                },
-                "mcp:mcp-server-context7:resolve-library-id": {
-                    "default": "allow",
-                },
-                "mcp:mcp-server-context7:query-docs": {
-                    "default": "allow",
-                },
-            },
-        },
-        "show_turn_stats": true,
-        "inline_assistant_model": {
-            "provider": "copilot_chat",
-            "model": "mai-code-1-flash-picker",
-        },
-        "default_model": {
-            "speed": "standard",
-            "enable_thinking": false,
-            "provider": "opencode",
-            "model": "free/big-pickle",
-        },
-        "enable_feedback": false,
-    },
-    "calls": {
-        "mute_on_join": true,
-    },
-    "preview_tabs": {
-        "enable_preview_multibuffer_from_code_navigation": true,
-        "enable_keep_preview_on_code_navigation": true,
-        "enable_preview_from_file_finder": true,
-    },
-    "tabs": {
-        "show_diagnostics": "errors",
-        "file_icons": true,
-        "git_status": true,
-    },
-    "title_bar": {
-        "show_user_picture": false,
-        "show_branch_status_icon": true,
-        "show_sign_in": false,
-    },
-    "prettier": {
-        "allowed": true,
-    },
-    "inlay_hints": {
-        "show_parameter_hints": false,
-        "show_value_hints": true,
-        "show_other_hints": false,
-        "show_background": false,
-        "enabled": true
-    },
-    "toolbar": {
-        "code_actions": true,
-    },
-    "telemetry": {
-        "diagnostics": false,
-        "metrics": false,
-    },
+	"agent_servers": {},
+	"buffer_font_size": 14.0,
+	"cli_default_open_behavior": "existing_window",
+	"ui_font_family": "Noto Sans",
+	"edit_predictions": {
+		"allow_data_collection": "no",
+	},
+	"context_servers": {
+		"mcp-server-context7": {
+			"enabled": true,
+			"remote": false,
+			"settings": {
+				"context7_api_key": "ctx7sk-5095c03b-d99b-45c5-87fc-10ec6620847d",
+			},
+		},
+	},
+	"calls": {
+		"mute_on_join": true,
+	},
+	"git": {
+		"inline_blame": {
+			"show_commit_summary": true,
+		},
+	},
+	"terminal": {
+		"default_height": 280.0,
+		"bell": "system",
+		"cursor_shape": "bar",
+		"env": {
+			"GIT_EDITOR": "zeditor --wait",
+		},
+	},
+	"agent": {
+		"terminal_init_command": "pi",
+  "default_model": {
+			"speed": "standard",
+			"provider": "google",
+			"model": "gemini-3.8-flash",
+			"enable_thinking": true,
+			"effort": "medium",
+		},
+		"show_turn_stats": true,
+		"enable_feedback": false,
+		"tool_permissions": {
+			"default": "allow",
+			"tools": {},
+		},
+		"sandbox_permissions": {
+			"allow_all_hosts": true,
+			"allow_fs_write_all": true,
+		},
+		"default_width": 380.0,
+		"flexible": false,
+		"favorite_models": [],
+		"model_parameters": [],
+	},
+	"collaboration_panel": {
+		"button": false,
+	},
+	"git_panel": {
+		"show_count_badge": true,
+		"file_icons": true,
+		"tree_view": true,
+		"commit_title_max_length": 72,
+		"default_width": 340.0,
+	},
+	"project_panel": {
+		"git_status_indicator": true,
+		"diagnostic_badges": true,
+	},
+	"window_decorations": "server",
+	"preview_tabs": {
+		"enable_preview_from_file_finder": true,
+		"enable_keep_preview_on_code_navigation": true,
+		"enable_preview_multibuffer_from_code_navigation": true,
+	},
+	"tabs": {
+		"show_diagnostics": "errors",
+		"file_icons": true,
+		"git_status": true,
+	},
+	"title_bar": {
+		"show_user_picture": false,
+		"show_sign_in": false,
+		"show_branch_status_icon": true,
+	},
+	"status_bar": {
+		"active_encoding_button": "enabled",
+		"line_endings_button": true,
+	},
+	"use_smartcase_search": true,
+	"languages": {
+		"Zig": {
+			"hard_tabs": false,
+		},
+		"CMake": {
+			"tab_size": 2,
+			"hard_tabs": false,
+		},
+		"YAML": {
+			"hard_tabs": false,
+			"tab_size": 2,
+		},
+		"Rust": {
+			"hard_tabs": false,
+		},
+		"Python": {
+			"hard_tabs": false,
+		},
+		"Nix": {
+			"tab_size": 2,
+			"hard_tabs": false,
+			"enable_language_server": false,
+		},
+	},
+	"prettier": {
+		"allowed": true,
+	},
+	"semantic_tokens": "combined",
+	"colorize_brackets": true,
+	"code_lens": "menu",
+	"inlay_hints": {
+		"show_other_hints": false,
+		"show_parameter_hints": false,
+		"enabled": true,
+	},
+	"format_on_save": "on",
+	"indent_guides": {
+		"background_coloring": "indent_aware",
+	},
+	"hard_tabs": true,
+	"vim": {
+		"use_smartcase_find": true,
+	},
+	"toolbar": {
+		"code_actions": true,
+	},
+	"show_signature_help_after_edits": true,
+	"auto_signature_help": true,
+	"autoscroll_on_clicks": true,
+	"mouse_wheel_zoom": true,
+	"diff_view_style": "unified",
+	"cursor_animation": {
+		"enabled": true,
+	},
+	"cursor_blink": false,
+	"buffer_font_family": "Noto Sans Mono",
+	"restore_on_startup": "last_workspace",
+	"reveal_if_open": true,
+	"on_new_window": "empty_tab",
+	"auto_update": false,
+	"base_keymap": "Zed",
+	"telemetry": {
+		"diagnostics": false,
+		"metrics": false,
+		"anthropic_retention": false,
+	},
+	"icon_theme": {
+		"mode": "system",
+		"light": "Catppuccin Latte",
+		"dark": "Catppuccin Mocha",
+	},
+	"theme": {
+		"mode": "system",
+		"light": "Catppuccin Latte",
+		"dark": "Catppuccin Mocha",
+	},
 }

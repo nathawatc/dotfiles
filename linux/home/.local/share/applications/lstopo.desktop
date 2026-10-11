@@ -17,7 +17,7 @@ Comment[ru]=Показать топологию оборудования
 Comment[sk]=Ukázať topológiu hardvéru
 Comment[uk]=Показати топологію обладнання
 Comment[zh_CN]=显示硬件拓扑结构
-Exec=env LANG=en_US.UTF-8 LC_TIME=en_US.UTF-8 lstopo
+Exec=lstopo
 Terminal=false
 Type=Application
 Categories=System;Monitor;
@@ -34,3 +34,4 @@ Keywords[sk]=Systém;Utility;
 Keywords[sv]=System;Verktyg;
 Keywords[zh_CN]=系统；实用工具；
 Icon=hwloc
+NoDisplay=true
