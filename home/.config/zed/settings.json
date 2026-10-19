@@ -18,9 +18,6 @@
 		"mcp-server-context7": {
 			"enabled": true,
 			"remote": false,
-			"settings": {
-				"context7_api_key": "ctx7sk-5095c03b-d99b-45c5-87fc-10ec6620847d",
-			},
 		},
 	},
 	"calls": {
@@ -41,7 +38,7 @@
 	},
 	"agent": {
 		"terminal_init_command": "pi",
-  "default_model": {
+		"default_model": {
 			"speed": "standard",
 			"provider": "google",
 			"model": "gemini-3.8-flash",

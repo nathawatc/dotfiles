@@ -13,5 +13,4 @@ export LLVM_PROFDATA=/usr/bin/llvm-profdata
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-alias pi='CONTEXT7_API_KEY=<API> pi'
 PS1='[\u@\h \W]\$ '
