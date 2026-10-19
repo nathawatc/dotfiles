@@ -69,10 +69,6 @@ set $mod Mod4
 	bindsym --to-code $mod+v layout toggle split
 	bindsym --to-code $mod+Shift+v split toggle
 
-	# Switch the current container between different layout styles
-	bindsym --to-code $mod+s layout stacking
-	bindsym --to-code $mod+w layout tabbed
-
 	# Make the current focus fullscreen
 	bindsym --to-code $mod+f fullscreen
 
