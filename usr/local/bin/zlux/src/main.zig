@@ -3,8 +3,8 @@ const build_options = @import("build_options");
 
 const BL_DIR = "/sys/class/backlight/amdgpu_bl1/";
 const CUR_FILE = BL_DIR ++ "brightness";
+const MAX_FILE = BL_DIR ++ "max_brightness";
 const STATE_FILE = "/run/user/1000/zlux-brightness";
-const MAX_VAL: u32 = 64764;
 
 pub fn main(init: std.process.Init.Minimal) void {
     var args = init.args.iterate();
@@ -51,29 +51,50 @@ pub fn main(init: std.process.Init.Minimal) void {
         const state_fd = std.os.linux.open(STATE_FILE, .{
             .ACCMODE = .WRONLY,
             .CREAT = true,
-            .TRUNC = true,
+            .EXCL = true, // never clobber a save: a second save would record 0
         }, 0o600);
         if (std.os.linux.errno(state_fd) != .SUCCESS) return;
         defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
 
-        _ = std.os.linux.pwrite(@as(i32, @intCast(state_fd)), cur_buf[0..cur_len].ptr, cur_len, 0);
+        const saved = std.os.linux.pwrite(@as(i32, @intCast(state_fd)), cur_buf[0..cur_len].ptr, cur_len, 0);
+        if (std.os.linux.errno(saved) != .SUCCESS or saved != cur_len) return; // do not blank without a save
         _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), "0\n", 2, 0);
         return;
     }
 
     if (comptime build_options.brightness_control) {
-        if (is_up or is_down) changeBrightness(@as(i32, @intCast(fd)), is_up, cur_buf[0..cur_len]);
+        if (is_up or is_down) {
+            const max = readMax();
+            if (max == 0) return;
+            changeBrightness(@as(i32, @intCast(fd)), is_up, cur_buf[0..cur_len], max);
+        }
     }
 }
 
-fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8) void {
-    var cur_val: u32 = 0;
-    for (cur_buf) |c| {
+fn parseNum(buf: []const u8) u32 {
+    var val: u32 = 0;
+    for (buf) |c| {
         if (c < '0' or c > '9') break;
-        cur_val = cur_val * 10 + (c - '0');
+        val = val * 10 + (c - '0');
     }
+    return val;
+}
 
-    var cur_step = (cur_val * 20 + (MAX_VAL / 2)) / MAX_VAL;
+fn readMax() u32 {
+    const fd = std.os.linux.open(MAX_FILE, .{ .ACCMODE = .RDONLY }, 0);
+    if (std.os.linux.errno(fd) != .SUCCESS) return 0;
+    defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
+
+    var buf: [16]u8 = undefined;
+    const len = std.os.linux.pread(@as(i32, @intCast(fd)), &buf, buf.len, 0);
+    if (std.os.linux.errno(len) != .SUCCESS or len == 0) return 0;
+    return parseNum(buf[0..len]);
+}
+
+fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8, max: u32) void {
+    const cur_val = parseNum(cur_buf);
+
+    var cur_step = (cur_val * 20 + (max / 2)) / max;
 
     if (is_up) {
         if (cur_step < 20) cur_step += 1;
@@ -81,8 +102,8 @@ fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8) void {
         if (cur_step > 0) cur_step -= 1;
     }
 
-    var new_val = (cur_step * MAX_VAL + 19) / 20;
-    if (new_val > MAX_VAL) new_val = MAX_VAL;
+    var new_val = (cur_step * max + 19) / 20;
+    if (new_val > max) new_val = max;
     if (new_val < 1) new_val = 1;
 
     var out_buf: [16]u8 = undefined;
@@ -105,11 +126,12 @@ fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8) void {
 }
 
 test "brightness step calculation" {
-    const cur_val: u32 = MAX_VAL;
-    const cur_step = (cur_val * 20 + (MAX_VAL / 2)) / MAX_VAL;
+    const max: u32 = 64764;
+    const cur_val: u32 = max;
+    const cur_step = (cur_val * 20 + (max / 2)) / max;
     try std.testing.expectEqual(@as(u32, 20), cur_step);
 
     const step_down = cur_step - 1;
-    const new_val = (step_down * MAX_VAL + 19) / 20;
-    try std.testing.expect(new_val < MAX_VAL and new_val > 0);
+    const new_val = (step_down * max + 19) / 20;
+    try std.testing.expect(new_val < max and new_val > 0);
 }
