@@ -4,7 +4,6 @@ const build_options = @import("build_options");
 const BL_DIR = "/sys/class/backlight/amdgpu_bl1/";
 const CUR_FILE = BL_DIR ++ "brightness";
 const MAX_FILE = BL_DIR ++ "max_brightness";
-const STATE_FILE = "/run/user/1000/zlux-brightness";
 
 pub fn main(init: std.process.Init.Minimal) void {
     var args = init.args.iterate();
@@ -21,43 +20,31 @@ pub fn main(init: std.process.Init.Minimal) void {
         if (!is_save and !is_restore) return;
     }
 
+    var path_buf: [256]u8 = undefined;
+    const state_path = statePath(init.environ, &path_buf);
+
     if (is_restore) {
-        const state_fd = std.os.linux.open(STATE_FILE, .{ .ACCMODE = .RDONLY }, 0);
-        if (std.os.linux.errno(state_fd) != .SUCCESS) return;
-        defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
-
-        var state_buf: [16]u8 = undefined;
-        const state_len = std.os.linux.pread(@as(i32, @intCast(state_fd)), &state_buf, state_buf.len, 0);
-        if (std.os.linux.errno(state_len) != .SUCCESS or state_len == 0) return;
-
+        const path = state_path orelse return;
         const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .WRONLY }, 0);
         if (std.os.linux.errno(fd) != .SUCCESS) return;
         defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
-
-        _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), state_buf[0..state_len].ptr, state_len, 0);
-        _ = std.os.linux.unlink(STATE_FILE);
+        _ = std.os.linux.flock(@as(i32, @intCast(fd)), std.posix.LOCK.EX);
+        restoreState(path, @intCast(fd));
         return;
     }
 
     const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .RDWR }, 0);
     if (std.os.linux.errno(fd) != .SUCCESS) return;
     defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
+    _ = std.os.linux.flock(@as(i32, @intCast(fd)), std.posix.LOCK.EX); // key repeat starts overlapping processes
 
     var cur_buf: [16]u8 = undefined;
     const cur_len = std.os.linux.pread(@as(i32, @intCast(fd)), &cur_buf, cur_buf.len, 0);
     if (std.os.linux.errno(cur_len) != .SUCCESS or cur_len == 0) return;
 
     if (is_save) {
-        const state_fd = std.os.linux.open(STATE_FILE, .{
-            .ACCMODE = .WRONLY,
-            .CREAT = true,
-            .EXCL = true, // never clobber a save: a second save would record 0
-        }, 0o600);
-        if (std.os.linux.errno(state_fd) != .SUCCESS) return;
-        defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
-
-        const saved = std.os.linux.pwrite(@as(i32, @intCast(state_fd)), cur_buf[0..cur_len].ptr, cur_len, 0);
-        if (std.os.linux.errno(saved) != .SUCCESS or saved != cur_len) return; // do not blank without a save
+        const path = state_path orelse return;
+        if (!saveState(path, cur_buf[0..cur_len])) return; // no save, no blank screen
         _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), "0\n", 2, 0);
         return;
     }
@@ -69,6 +56,38 @@ pub fn main(init: std.process.Init.Minimal) void {
             changeBrightness(@as(i32, @intCast(fd)), is_up, cur_buf[0..cur_len], max);
         }
     }
+}
+
+fn statePath(env: std.process.Environ, buf: *[256]u8) ?[:0]const u8 {
+    const runtime_dir = env.getPosix("XDG_RUNTIME_DIR") orelse return null;
+    return std.fmt.bufPrintSentinel(buf, "{s}/zlux-brightness", .{runtime_dir}, 0) catch null;
+}
+
+fn saveState(path: [:0]const u8, cur_buf: []const u8) bool {
+    const fd = std.os.linux.open(path, .{
+        .ACCMODE = .WRONLY,
+        .CREAT = true,
+        .EXCL = true, // a second save would record 0 and lose the real value
+    }, 0o600);
+    if (std.os.linux.errno(fd) != .SUCCESS) return false;
+    defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
+
+    const saved = std.os.linux.pwrite(@as(i32, @intCast(fd)), cur_buf.ptr, cur_buf.len, 0);
+    return std.os.linux.errno(saved) == .SUCCESS and saved == cur_buf.len;
+}
+
+fn restoreState(path: [:0]const u8, fd: i32) void {
+    const state_fd = std.os.linux.open(path, .{ .ACCMODE = .RDONLY }, 0);
+    if (std.os.linux.errno(state_fd) != .SUCCESS) return;
+    defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
+
+    var state_buf: [16]u8 = undefined;
+    const len = std.os.linux.pread(@as(i32, @intCast(state_fd)), &state_buf, state_buf.len, 0);
+    if (std.os.linux.errno(len) != .SUCCESS or len == 0) return;
+
+    const wrote = std.os.linux.pwrite(fd, state_buf[0..len].ptr, len, 0);
+    if (std.os.linux.errno(wrote) != .SUCCESS or wrote != len) return; // keep the save for a retry
+    _ = std.os.linux.unlink(path);
 }
 
 fn parseNum(buf: []const u8) u32 {
@@ -91,20 +110,23 @@ fn readMax() u32 {
     return parseNum(buf[0..len]);
 }
 
-fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8, max: u32) void {
-    const cur_val = parseNum(cur_buf);
-
-    var cur_step = (cur_val * 20 + (max / 2)) / max;
-
-    if (is_up) {
-        if (cur_step < 20) cur_step += 1;
+/// Brightness after one u/d press, in twentieths of `max`. Never 0, never above `max`.
+fn nextValue(cur: u32, max: u32, up: bool) u32 {
+    var step = (cur * 20 + (max / 2)) / max;
+    if (up) {
+        if (step < 20) step += 1;
     } else {
-        if (cur_step > 0) cur_step -= 1;
+        if (step > 0) step -= 1;
     }
 
-    var new_val = (cur_step * max + 19) / 20;
-    if (new_val > max) new_val = max;
-    if (new_val < 1) new_val = 1;
+    var val = (step * max + 19) / 20;
+    if (val > max) val = max;
+    if (val < 1) val = 1;
+    return val;
+}
+
+fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8, max: u32) void {
+    const new_val = nextValue(parseNum(cur_buf), max, is_up);
 
     var out_buf: [16]u8 = undefined;
     var i: usize = 15;
@@ -125,13 +147,34 @@ fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8, max: u32) void {
     _ = std.os.linux.pwrite(fd, out_buf[i..16].ptr, out_buf.len - i, 0);
 }
 
-test "brightness step calculation" {
-    const max: u32 = 64764;
-    const cur_val: u32 = max;
-    const cur_step = (cur_val * 20 + (max / 2)) / max;
-    try std.testing.expectEqual(@as(u32, 20), cur_step);
+test "nextValue steps in twentieths and never dims at max" {
+    const max: u32 = 65535;
+    try std.testing.expectEqual(@as(u32, 3277), nextValue(0, max, true)); // one step up from off
+    try std.testing.expectEqual(@as(u32, 6554), nextValue(3277, max, true));
+    try std.testing.expectEqual(max, nextValue(max, max, true)); // up at max must not dim
+    try std.testing.expectEqual(@as(u32, 1), nextValue(1, max, false)); // floor is 1, never 0
+}
 
-    const step_down = cur_step - 1;
-    const new_val = (step_down * max + 19) / 20;
-    try std.testing.expect(new_val < max and new_val > 0);
+test "save is never clobbered, restore consumes it" {
+    const state: [:0]const u8 = "/tmp/zlux-test-state";
+    const screen: [:0]const u8 = "/tmp/zlux-test-screen";
+    _ = std.os.linux.unlink(state);
+    _ = std.os.linux.unlink(screen);
+
+    const fd = std.os.linux.open(screen, .{ .ACCMODE = .RDWR, .CREAT = true, .TRUNC = true }, 0o600);
+    try std.testing.expectEqual(std.os.linux.E.SUCCESS, std.os.linux.errno(fd));
+    defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
+    const sfd: i32 = @intCast(fd);
+
+    try std.testing.expect(saveState(state, "40000\n"));
+    try std.testing.expect(!saveState(state, "0\n")); // second save must be refused
+    _ = std.os.linux.pwrite(sfd, "0\n", 2, 0); // a save blanks the screen
+
+    restoreState(state, sfd);
+    var buf: [16]u8 = undefined;
+    const n = std.os.linux.pread(sfd, &buf, buf.len, 0);
+    try std.testing.expectEqualStrings("40000\n", buf[0..n]);
+
+    const gone = std.os.linux.open(state, .{ .ACCMODE = .RDONLY }, 0);
+    try std.testing.expectEqual(std.os.linux.E.NOENT, std.os.linux.errno(gone));
 }
