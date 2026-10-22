@@ -15,7 +15,7 @@ Zero dependency. Sub-millisecond execution. No keybind lag.
 $ time brightnessctl set 5%+
 real	0m0.012s
 
-$ time ./zlux up
+$ time ./zig-out/bin/zlux u
 real	0m0.001s
 ```
 
@@ -23,6 +23,14 @@ real	0m0.001s
 
 ```bash
 zig build --release=fast
+```
+
+The binary lands in `zig-out/bin/zlux`. This directory is a source tree, so
+`/usr/local/bin/zlux` is a folder and cannot hold the binary. Pick a prefix
+instead:
+
+```bash
+zig build --release=fast --prefix ~/.local   # -> ~/.local/bin/zlux
 ```
 
 Default commands:
@@ -56,34 +64,18 @@ ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="amdgpu_bl1", RUN+="/usr/bin/chmo
 
 Add user to `video` group.
 
-## Hyprland Bind (Optional)
+## Keybinds (Optional)
 
-Requires `-Dbrightness-control=true`. Optional since AShell 0.9.0
-can handle brightness control and OSD itself.
-
-### Direct Bind
-
-```lua
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux u"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/zlux d"), { locked = true, repeating = true })
-```
-
-### AShell 0.9.0 Fallback
-
-```lua
-local function ashell_cmd(command, fallback)
-		return "ashell msg " .. command .. "; " ..
-				"status=$?; " ..
-				"if [ \"$status\" -eq 111 ]; then " .. fallback .. "; else exit \"$status\"; fi"
-end
-
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd(ashell_cmd("brightness-up", home .. "/.config/hypr/scripts/zlux u")), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ashell_cmd("brightness-down", home .. "/.config/hypr/scripts/zlux d")), { locked = true, repeating = true })
-```
-
-## Hypridle Bind
+Requires `-Dbrightness-control=true`. Skip it if the bar already handles
+brightness and the OSD.
 
 ```conf
-on-timeout = ~/.config/hypr/scripts/zlux s
-on-resume  = ~/.config/hypr/scripts/zlux r
+bindsym --locked XF86MonBrightnessUp   exec ~/.local/bin/zlux u
+bindsym --locked XF86MonBrightnessDown exec ~/.local/bin/zlux d
+```
+
+## Idle Hook
+
+```conf
+timeout 600 '~/.local/bin/zlux s' resume '~/.local/bin/zlux r'
 ```
