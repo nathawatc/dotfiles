@@ -23,29 +23,29 @@ pub fn main(init: std.process.Init.Minimal) void {
 
     if (is_restore) {
         const state_fd = std.os.linux.open(STATE_FILE, .{ .ACCMODE = .RDONLY }, 0);
-        if (state_fd < 0) return;
+        if (std.os.linux.errno(state_fd) != .SUCCESS) return;
         defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
 
         var state_buf: [16]u8 = undefined;
         const state_len = std.os.linux.pread(@as(i32, @intCast(state_fd)), &state_buf, state_buf.len, 0);
-        if (state_len <= 0) return;
+        if (std.os.linux.errno(state_len) != .SUCCESS or state_len == 0) return;
 
         const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .WRONLY }, 0);
-        if (fd < 0) return;
+        if (std.os.linux.errno(fd) != .SUCCESS) return;
         defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
 
-        _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), state_buf[0..state_len].ptr, @as(usize, @intCast(state_len)), 0);
+        _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), state_buf[0..state_len].ptr, state_len, 0);
         _ = std.os.linux.unlink(STATE_FILE);
         return;
     }
 
     const fd = std.os.linux.open(CUR_FILE, .{ .ACCMODE = .RDWR }, 0);
-    if (fd < 0) return;
+    if (std.os.linux.errno(fd) != .SUCCESS) return;
     defer _ = std.os.linux.close(@as(i32, @intCast(fd)));
 
     var cur_buf: [16]u8 = undefined;
     const cur_len = std.os.linux.pread(@as(i32, @intCast(fd)), &cur_buf, cur_buf.len, 0);
-    if (cur_len <= 0) return;
+    if (std.os.linux.errno(cur_len) != .SUCCESS or cur_len == 0) return;
 
     if (is_save) {
         const state_fd = std.os.linux.open(STATE_FILE, .{
@@ -53,10 +53,10 @@ pub fn main(init: std.process.Init.Minimal) void {
             .CREAT = true,
             .TRUNC = true,
         }, 0o600);
-        if (state_fd < 0) return;
+        if (std.os.linux.errno(state_fd) != .SUCCESS) return;
         defer _ = std.os.linux.close(@as(i32, @intCast(state_fd)));
 
-        _ = std.os.linux.pwrite(@as(i32, @intCast(state_fd)), cur_buf[0..cur_len].ptr, @as(usize, @intCast(cur_len)), 0);
+        _ = std.os.linux.pwrite(@as(i32, @intCast(state_fd)), cur_buf[0..cur_len].ptr, cur_len, 0);
         _ = std.os.linux.pwrite(@as(i32, @intCast(fd)), "0\n", 2, 0);
         return;
     }
@@ -102,4 +102,14 @@ fn changeBrightness(fd: i32, is_up: bool, cur_buf: []const u8) void {
     }
 
     _ = std.os.linux.pwrite(fd, out_buf[i..16].ptr, out_buf.len - i, 0);
+}
+
+test "brightness step calculation" {
+    const cur_val: u32 = MAX_VAL;
+    const cur_step = (cur_val * 20 + (MAX_VAL / 2)) / MAX_VAL;
+    try std.testing.expectEqual(@as(u32, 20), cur_step);
+
+    const step_down = cur_step - 1;
+    const new_val = (step_down * MAX_VAL + 19) / 20;
+    try std.testing.expect(new_val < MAX_VAL and new_val > 0);
 }
