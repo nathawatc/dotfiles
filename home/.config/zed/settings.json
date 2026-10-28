@@ -118,6 +118,28 @@
 			"hard_tabs": false,
 			"enable_language_server": false,
 		},
+		"Markdown": {
+			"formatter": {
+				"language_server": {
+					"name": "rumdl",
+				},
+			},
+		},
+		"Shell Script": {
+			"formatter": {
+				"external": {
+					"command": "shfmt",
+					"arguments": [
+						"--filename",
+						"{buffer_path}",
+						"-s",
+						"-bn",
+						"-ci",
+						"-sr",
+					],
+				},
+			},
+		},
 	},
 	"prettier": {
 		"allowed": true,
