@@ -7,18 +7,15 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-	"agent_servers": {},
+	"markdown_preview": {
+		"max_width": 1200.0,
+	},
+	"suggest_extensions": false,
 	"buffer_font_size": 14.0,
 	"cli_default_open_behavior": "existing_window",
 	"ui_font_family": "Noto Sans",
 	"edit_predictions": {
 		"allow_data_collection": "no",
-	},
-	"context_servers": {
-		"mcp-server-context7": {
-			"enabled": true,
-			"remote": false,
-		},
 	},
 	"calls": {
 		"mute_on_join": true,
@@ -49,7 +46,6 @@
 		"enable_feedback": false,
 		"tool_permissions": {
 			"default": "allow",
-			"tools": {},
 		},
 		"sandbox_permissions": {
 			"allow_all_hosts": true,
@@ -57,8 +53,6 @@
 		},
 		"default_width": 380.0,
 		"flexible": false,
-		"favorite_models": [],
-		"model_parameters": [],
 	},
 	"collaboration_panel": {
 		"button": false,
@@ -86,6 +80,7 @@
 		"git_status": true,
 	},
 	"title_bar": {
+		"show_user_menu": false,
 		"show_user_picture": false,
 		"show_sign_in": false,
 		"show_branch_status_icon": true,
