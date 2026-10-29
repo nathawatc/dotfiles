@@ -93,5 +93,6 @@ set $mod Mod4
 	bindsym --locked XF86TouchpadToggle input type:touchpad events toggle
 
 	bindsym --no-repeat --to-code $mod+Shift+s exec 'noctalia msg screenshot-region'
+	bindsym --no-repeat $mod+print exec 'noctalia msg screenshot-window'
 	bindsym --no-repeat print exec 'noctalia msg screenshot-fullscreen pick'
 	bindsym $mod+shift+f23 exec xdg-open "https://gemini.google.com"
