@@ -5,8 +5,8 @@ set $mod Mod4
 	bindsym --to-code $mod+q kill
 	bindsym --no-repeat --to-code $mod+d exec 'noctalia msg panel-toggle launcher'
 	bindsym --to-code $mod+e exec thunar
-	bindsym --to-code $mod+b exec librewolf
-	bindsym --to-code $mod+Shift+b exec 'librewolf --private-window'
+	bindsym --to-code $mod+b exec 'epiphany --new-window'
+	bindsym --to-code $mod+Shift+b exec 'epiphany --incognito-mode'
 	bindsym --no-repeat --to-code $mod+l exec 'noctalia msg session lock'
 
 	# Drag floating windows by holding down $mod and left mouse button.
