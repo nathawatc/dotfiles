@@ -14,7 +14,7 @@ set $mod Mod4
 	floating_modifier $mod normal
 
 	bindsym --no-repeat --to-code $mod+Shift+c reload
-	bindsym --no-repeat --to-code $mod+Shift+e exec "swaynag --background 1e1e2e --border cba6f7 --text cdd6f4 --button-background cba6f7 --button-text 11111b -t warning -m 'Exit sway? This will end your Wayland session.' -B 'Yes' 'swaymsg exit'"
+	bindsym --no-repeat --to-code $mod+Shift+e exec "swaynag --background 1e1e2e --border cba6f7 --text cdd6f4 --button-background cba6f7 --button-text 11111b -t warning -m 'Exit sway? This will end your Wayland session.' -B 'Yes' 'systemctl --user stop sway-session.target && swaymsg exit'"
 	bindsym --no-repeat Alt+Tab exec 'noctalia msg window-switcher open'
 	bindsym --to-code --no-repeat --locked $mod+Shift+p exec 'swaymt -i eDP-1 -e HDMI-A-1 dmenu'
 

@@ -4,6 +4,7 @@
 
 [[ -f ~/.bashrc ]] && . ~/.bashrc
 
-if uwsm check may-start; then
-	exec uwsm start sway.desktop
+if [[ -z $DISPLAY && -z $WAYLAND_DISPLAY && $(tty) == /dev/tty1 ]]; then
+	export WLR_RENDERER=vulkan
+	exec sway
 fi
