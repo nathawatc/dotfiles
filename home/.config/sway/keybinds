@@ -1,13 +1,15 @@
 set $mod Mod4
+set $ipc noctalia msg
+set $cgroup systemd-run --scope --slice=app.slice --user
 
 # Basics:
-	bindsym $mod+Return exec foot
+	bindsym $mod+Return exec '$cgroup foot'
 	bindsym --to-code $mod+q kill
-	bindsym --no-repeat --to-code $mod+d exec 'noctalia msg panel-toggle launcher'
-	bindsym --to-code $mod+e exec thunar
-	bindsym --to-code $mod+b exec 'epiphany --new-window'
-	bindsym --to-code $mod+Shift+b exec 'epiphany --incognito-mode'
-	bindsym --no-repeat --to-code $mod+l exec 'noctalia msg session lock'
+	bindsym --no-repeat --to-code $mod+d exec '$ipc panel-toggle launcher'
+	bindsym --to-code $mod+e exec '$cgroup thunar'
+	bindsym --to-code $mod+b exec '$cgroup epiphany --new-window'
+	bindsym --to-code $mod+Shift+b exec '$cgroup epiphany --incognito-mode'
+	bindsym --no-repeat --to-code $mod+l exec '$ipc session lock'
 
 	# Drag floating windows by holding down $mod and left mouse button.
 	# Resize them with right mouse button + $mod.
@@ -15,8 +17,8 @@ set $mod Mod4
 
 	bindsym --no-repeat --to-code $mod+Shift+c reload
 	bindsym --no-repeat --to-code $mod+Shift+e exec "swaynag --background 1e1e2e --border cba6f7 --text cdd6f4 --button-background cba6f7 --button-text 11111b -t warning -m 'Exit sway? This will end your Wayland session.' -B 'Yes' 'systemctl --user stop sway-session.target && swaymsg exit'"
-	bindsym --no-repeat Alt+Tab exec 'noctalia msg window-switcher open'
-	bindsym --to-code --no-repeat --locked $mod+Shift+p exec 'swaymt -i eDP-1 -e HDMI-A-1 dmenu'
+	bindsym --no-repeat Alt+Tab exec '$ipc window-switcher open'
+	bindsym --to-code --no-repeat --locked $mod+Shift+p exec '$cgroup swaymt -i eDP-1 -e HDMI-A-1 dmenu'
 
 # Moving around:
 	bindsym $mod+Left focus left
@@ -83,16 +85,16 @@ set $mod Mod4
 	bindsym --to-code $mod+minus scratchpad show
 
 # Function:
-	bindsym --locked XF86AudioMute exec noctalia msg volume-mute
-	bindsym --locked XF86AudioLowerVolume exec noctalia msg volume-down
-	bindsym --locked XF86AudioRaiseVolume exec noctalia msg volume-up
-	bindsym --locked XF86AudioMicMute exec noctalia msg mic-mute
+	bindsym --locked XF86AudioMute exec '$ipc volume-mute'
+	bindsym --locked XF86AudioLowerVolume exec '$ipc volume-down'
+	bindsym --locked XF86AudioRaiseVolume exec '$ipc volume-up'
+	bindsym --locked XF86AudioMicMute exec '$ipc mic-mute'
 
-	bindsym --locked XF86MonBrightnessDown exec noctalia msg brightness-down eDP-1 5
-	bindsym --locked XF86MonBrightnessUp exec noctalia msg brightness-up eDP-1 5
+	bindsym --locked XF86MonBrightnessDown exec '$ipc brightness-down eDP-1 5'
+	bindsym --locked XF86MonBrightnessUp exec '$ipc brightness-up eDP-1 5'
 	bindsym --locked XF86TouchpadToggle input type:touchpad events toggle
 
-	bindsym --no-repeat --to-code $mod+Shift+s exec 'noctalia msg screenshot-region'
-	bindsym --no-repeat $mod+print exec 'noctalia msg screenshot-window'
-	bindsym --no-repeat print exec 'noctalia msg screenshot-fullscreen pick'
-	bindsym $mod+shift+f23 exec xdg-open "https://gemini.google.com"
+	bindsym --no-repeat --to-code $mod+Shift+s exec '$ipc screenshot-region'
+	bindsym --no-repeat $mod+print exec '$ipc screenshot-window'
+	bindsym --no-repeat print exec '$ipc screenshot-fullscreen pick'
+	bindsym $mod+shift+f23 exec '$cgroup xdg-open "https://gemini.google.com"'

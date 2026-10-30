@@ -5,7 +5,7 @@
 	<name>เปิด Zed ที่นี่</name>
 	<submenu></submenu>
 	<unique-id>1790611118476902-1</unique-id>
-	<command>zeditor .</command>
+	<command>systemd-run --scope --slice=app.slice --user zeditor .</command>
 	<description>เปิด Zed ในโฟล์เดอร์ปัจจุบัน</description>
 	<range>*</range>
 	<patterns>*</patterns>
@@ -16,7 +16,7 @@
 	<name>เปิดเทอร์มินัลที่นี่</name>
 	<submenu></submenu>
 	<unique-id>1790492370190205-1</unique-id>
-	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
+	<command>systemd-run --scope --slice=app.slice --user exo-open --working-directory %f --launch TerminalEmulator</command>
 	<description>เปิดเทอร์มินัลในโฟลเดอร์ปัจจุบัน</description>
 	<range></range>
 	<patterns>*</patterns>

@@ -1,2 +1,2 @@
 exec systemctl --user start sway-session.target
-exec noctalia --daemon
+exec systemd-run --scope --unit=noctalia --description="Noctalia Shell Service" --slice=app.slice --user noctalia
