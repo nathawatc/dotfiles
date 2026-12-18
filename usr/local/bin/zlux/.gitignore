@@ -1,4 +1,0 @@
-# ---> Zig
-.zig-cache/
-zig-out/
-*.o
