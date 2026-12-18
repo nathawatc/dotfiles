@@ -97,4 +97,4 @@ set $cgroup systemd-run --scope --slice=app.slice --user
 	bindsym --no-repeat --to-code $mod+Shift+s exec '$ipc screenshot-region'
 	bindsym --no-repeat $mod+print exec '$ipc screenshot-window'
 	bindsym --no-repeat print exec '$ipc screenshot-fullscreen pick'
-	bindsym $mod+shift+f23 exec '$cgroup xdg-open "https://gemini.google.com"'
+	bindsym XF86Assistant exec '$cgroup xdg-open "https://gemini.google.com"'
