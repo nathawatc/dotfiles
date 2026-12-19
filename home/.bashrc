@@ -4,7 +4,7 @@
 
 export HISTFILESIZE=0
 export LESSHISTFILE=-
-export EDITOR=/usr/bin/nano
+export EDITOR='nano --modernbindings'
 export LLVM_COV=/usr/bin/llvm-cov
 export LLVM_PROFDATA=/usr/bin/llvm-profdata
 
@@ -13,4 +13,5 @@ export LLVM_PROFDATA=/usr/bin/llvm-profdata
 
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
+alias nano='nano --modernbindings'
 PS1='[\u@\h \W]\$ '
