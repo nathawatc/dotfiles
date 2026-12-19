@@ -15,3 +15,5 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias nano='nano --modernbindings'
 PS1='[\u@\h \W]\$ '
+
+wl-copy() { printf '\e]52;c;%s\a' "$(base64 | tr -d '\n')" > /dev/tty; }
