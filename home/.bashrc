@@ -14,6 +14,7 @@ export LLVM_PROFDATA=/usr/bin/llvm-profdata
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias nano='nano --modernbindings'
+alias top='LIBPROC_HIDE_KERNEL=1 top'
 PS1='[\u@\h \W]\$ '
 
 wl-copy() { printf '\e]52;c;%s\a' "$(base64 | tr -d '\n')" > /dev/tty; }
