@@ -7,12 +7,22 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+	"reveal_if_open": true,
+	"tab_bar": {
+		"show_nav_history_buttons": false,
+	},
+	"agent_servers": {
+		"Antigravity": {
+			"type": "custom",
+			"command": "agy",
+			"args": ["acp"],
+		},
+	},
 	"markdown_preview": {
 		"max_width": 1200.0,
 	},
 	"suggest_extensions": false,
 	"buffer_font_size": 14.0,
-	"cli_default_open_behavior": "existing_window",
 	"ui_font_family": "Noto Sans",
 	"edit_predictions": {
 		"allow_data_collection": "no",
@@ -34,13 +44,20 @@
 		},
 	},
 	"agent": {
-		"terminal_init_command": "pi",
-		"default_model": {
-			"speed": "standard",
-			"provider": "google",
-			"model": "gemini-3.8-flash",
-			"enable_thinking": true,
-			"effort": "medium",
+		"default_profile": "write",
+		"profiles": {
+			"write": {
+				"name": "Agent",
+				"tools": {
+					"ask_user": true,
+				},
+			},
+			"ask": {
+				"name": "Plan",
+				"tools": {
+					"ask_user": true,
+				},
+			},
 		},
 		"show_turn_stats": true,
 		"enable_feedback": false,
@@ -163,13 +180,9 @@
 	"autoscroll_on_clicks": true,
 	"mouse_wheel_zoom": true,
 	"diff_view_style": "unified",
-	"cursor_animation": {
-		"enabled": true,
-	},
 	"cursor_blink": false,
 	"buffer_font_family": "Noto Sans Mono",
 	"restore_on_startup": "last_workspace",
-	"reveal_if_open": true,
 	"on_new_window": "empty_tab",
 	"auto_update": false,
 	"base_keymap": "Zed",
